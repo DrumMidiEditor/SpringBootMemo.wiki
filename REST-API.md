@@ -81,7 +81,7 @@ public class ConsumingRestApplication {
 		SpringApplication.run(ConsumingRestApplication.class, args);
 	}
 
-	// コンストラクタインジェクション
+	// RestTemplateのインスタンス生成方法をDIコンテナに登録？
 	@Bean
 	public RestTemplate restTemplate(RestTemplateBuilder builder) {
 		return builder.build();
@@ -96,7 +96,5 @@ public class ConsumingRestApplication {
 	}
 }
 ```
-
-コンストラクタインジェクションが曖昧なので調べる
 
 
