@@ -70,3 +70,33 @@ JSON ドキュメントの変数名とキーが一致させる必要がある。
 // あと、Javaだと get/set わざわざ分けないといけないし、見栄えが悪すぎてすごく嫌だ。  
 ```
 
+
+```Java
+@SpringBootApplication
+public class ConsumingRestApplication {
+
+	private static final Logger log = LoggerFactory.getLogger(ConsumingRestApplication.class);
+
+	public static void main(String[] args) {
+		SpringApplication.run(ConsumingRestApplication.class, args);
+	}
+
+	// コンストラクタインジェクション
+	@Bean
+	public RestTemplate restTemplate(RestTemplateBuilder builder) {
+		return builder.build();
+	}
+
+	@Bean
+	public CommandLineRunner run(RestTemplate restTemplate) throws Exception {
+		return args -> {
+			Quote quote = restTemplate.getForObject( "http://localhost/api", Quote.class );
+			log.info(quote.toString());
+		};
+	}
+}
+```
+
+コンストラクタインジェクションが曖昧なので調べる
+
+
