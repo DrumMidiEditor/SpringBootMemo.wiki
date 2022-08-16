@@ -9,6 +9,8 @@ https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf_ja.html
 これは、テンプレート処理に対しては何の影響もない  
 IDEがth:*属性の名前空間定義がないことに対する忠告を無視する為に設定  
 
+上記属性を指定せずに、 th: の呼び出しを data-th- で呼び出す方法もあるが  
+基本的には使わない。 
 
 ## リテラル
 
