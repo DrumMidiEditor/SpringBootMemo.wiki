@@ -57,7 +57,7 @@ public MessageSource messageSource()
 
 
 
-## リテラル
+## メモ  
 
 ```HTML
 <!-- 文字列 -->
@@ -68,4 +68,38 @@ public MessageSource messageSource()
 <span th:text="true"></span>
 <!-- null -->
 <span th:text="null"></span>
+
+<!-- 文字列連結 -->
+<span th:text="'some text' + '!!'"></span>
+
+<!-- 文字列内にリテラル埋込 -->
+span th:text="|Hello ${message}|"></span>
+
+<!-- 算術演算子：　* / + - % を使用可 -->
+<span th:text="(30 * 20 + 10 / 5 - 1) % 3"></span>
+  
+<!-- 論理演算子 -->
+<span th:text="true and false or true and not true or !false"></span>
+
+<!-- 比較 -->
+<span th:text="1 <  10"></span>
+<span th:text="1 >  10"></span>
+<span th:text="1 <= 10"></span>
+<span th:text="1 >= 10"></span>
+<span th:text="1 == 10"></span>
+<span th:text="1 != 10"></span>
+  
+<!-- 条件演算子 
+	【条件】 ? 【値】　　　　　　　　⇒【条件】 が true の場合に【値】が評価される。false の場合は空になる
+	【条件】 ? 【値１】 : 【値２】　⇒【条件】が true の場合は【値１】が、 false の場合は【値２】が評価される
+	【オブジェクト】 ?: 【値】　　　⇒【オブジェクト】が null の場合に【値】が評価される、null 以外の場合は【オブジェクト】がそのまま評価される
+-->  
+1: <span th:text="true　? 'a'"></span><br>
+2: <span th:text="false ? 'b'"></span><br>
+3: <span th:text="true  ? 'c': 'C'"></span><br>
+4: <span th:text="true　?: 'd'"></span><br>
+5: <span th:text="false ?: 'e'"></span><br>
+6: <span th:text="null　?: 'f'"></span><br>
+
 ```
+
