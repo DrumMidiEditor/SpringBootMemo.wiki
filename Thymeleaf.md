@@ -615,4 +615,80 @@ ${#dates.createToday()}
 ${#dates.createTodayForTimeZone()}
 ```
 
+### カレンダー
 
+java.util.Calendar オブジェクトに対するユーティリティーメソッド群  
+
+org.thymeleaf.expression.Calendars  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Calendars.html  
+
+```HTML
+/*
+ * 標準ロケールフォーマットでカレンダーをフォーマットします
+ * 配列・リスト・セットにも対応しています
+ */
+${#calendars.format(cal)}
+${#calendars.arrayFormat(calArray)}
+${#calendars.listFormat(calList)}
+${#calendars.setFormat(calSet)}
+
+/*
+ * ISO8601フォーマットでカレンダーをフォーマットします
+ * 配列・リスト・セットにも対応しています
+ */
+${#calendars.formatISO(cal)}
+${#calendars.arrayFormatISO(calArray)}
+${#calendars.listFormatISO(calList)}
+${#calendars.setFormatISO(calSet)}
+
+/*
+ * 指定されたパターンでカレンダーをフォーマットします
+ * 配列・リスト・セットにも対応しています
+ */
+${#calendars.format(cal, 'dd/MMM/yyyy HH:mm')}
+${#calendars.arrayFormat(calArray, 'dd/MMM/yyyy HH:mm')}
+${#calendars.listFormat(calList, 'dd/MMM/yyyy HH:mm')}
+${#calendars.setFormat(calSet, 'dd/MMM/yyyy HH:mm')}
+
+/*
+ * カレンダーのプロパティーを取得します
+ * 配列・リスト・セットにも対応しています
+ */
+${#calendars.day(date)}                // also arrayDay(...), listDay(...), etc.
+${#calendars.month(date)}              // also arrayMonth(...), listMonth(...), etc.
+${#calendars.monthName(date)}          // also arrayMonthName(...), listMonthName(...), etc.
+${#calendars.monthNameShort(date)}     // also arrayMonthNameShort(...), listMonthNameShort(...), etc.
+${#calendars.year(date)}               // also arrayYear(...), listYear(...), etc.
+${#calendars.dayOfWeek(date)}          // also arrayDayOfWeek(...), listDayOfWeek(...), etc.
+${#calendars.dayOfWeekName(date)}      // also arrayDayOfWeekName(...), listDayOfWeekName(...), etc.
+${#calendars.dayOfWeekNameShort(date)} // also arrayDayOfWeekNameShort(...), listDayOfWeekNameShort(...), etc.
+${#calendars.hour(date)}               // also arrayHour(...), listHour(...), etc.
+${#calendars.minute(date)}             // also arrayMinute(...), listMinute(...), etc.
+${#calendars.second(date)}             // also arraySecond(...), listSecond(...), etc.
+${#calendars.millisecond(date)}        // also arrayMillisecond(...), listMillisecond(...), etc.
+
+/*
+ * コンポーネントを指定してカレンダーオブジェクト（java.util.Calendar）を作成します
+ */
+${#calendars.create(year,month,day)}
+${#calendars.create(year,month,day,hour,minute)}
+${#calendars.create(year,month,day,hour,minute,second)}
+${#calendars.create(year,month,day,hour,minute,second,millisecond)}
+${#calendars.createForTimeZone(year,month,day,timeZone)}
+${#calendars.createForTimeZone(year,month,day,hour,minute,timeZone)}
+${#calendars.createForTimeZone(year,month,day,hour,minute,second,timeZone)}
+${#calendars.createForTimeZone(year,month,day,hour,minute,second,millisecond,timeZone)}
+
+/*
+ * 現在日時のカレンダーオブジェクト（java.util.Calendar）を作成します
+ */
+${#calendars.createNow()}
+${#calendars.createNowForTimeZone()}
+
+/*
+ * 現在日のカレンダーのオブジェクト（java.util.Calendar）を作成します
+ * （時間は00:00に設定されます）
+ */
+${#calendars.createToday()}
+${#calendars.createTodayForTimeZone()}
+```
