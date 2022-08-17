@@ -540,3 +540,79 @@ https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expressi
 ${#conversions.convert(object, 'java.util.TimeZone')}
 ${#conversions.convert(object, targetClass)}
 ```
+
+### 日付
+
+java.util.Date オブジェクトに対するユーティリティーメソッド群  
+
+org.thymeleaf.expression.Dates  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.BETA03/index.html?org/thymeleaf/expression/Dates.html  
+
+```HTML
+/*
+ * 標準ロケールフォーマットで日付をフォーマットします
+ * 配列・リスト・セットにも対応しています
+ */
+${#dates.format(date)}
+${#dates.arrayFormat(datesArray)}
+${#dates.listFormat(datesList)}
+${#dates.setFormat(datesSet)}
+
+/*
+ * ISO8601フォーマットで日付をフォーマットします
+ * 配列・リスト・セットにも対応しています
+ */
+${#dates.formatISO(date)}
+${#dates.arrayFormatISO(datesArray)}
+${#dates.listFormatISO(datesList)}
+${#dates.setFormatISO(datesSet)}
+
+/*
+ * 指定されたパターンで日付をフォーマットします
+ * 配列・リスト・セットにも対応しています
+ */
+${#dates.format(date, 'dd/MMM/yyyy HH:mm')}
+${#dates.arrayFormat(datesArray, 'dd/MMM/yyyy HH:mm')}
+${#dates.listFormat(datesList, 'dd/MMM/yyyy HH:mm')}
+${#dates.setFormat(datesSet, 'dd/MMM/yyyy HH:mm')}
+
+/*
+ * 日付のプロパティーを取得します
+ * 配列・リスト・セットにも対応しています
+ */
+${#dates.day(date)}                    // also arrayDay(...), listDay(...), etc.
+${#dates.month(date)}                  // also arrayMonth(...), listMonth(...), etc.
+${#dates.monthName(date)}              // also arrayMonthName(...), listMonthName(...), etc.
+${#dates.monthNameShort(date)}         // also arrayMonthNameShort(...), listMonthNameShort(...), etc.
+${#dates.year(date)}                   // also arrayYear(...), listYear(...), etc.
+${#dates.dayOfWeek(date)}              // also arrayDayOfWeek(...), listDayOfWeek(...), etc.
+${#dates.dayOfWeekName(date)}          // also arrayDayOfWeekName(...), listDayOfWeekName(...), etc.
+${#dates.dayOfWeekNameShort(date)}     // also arrayDayOfWeekNameShort(...), listDayOfWeekNameShort(...), etc.
+${#dates.hour(date)}                   // also arrayHour(...), listHour(...), etc.
+${#dates.minute(date)}                 // also arrayMinute(...), listMinute(...), etc.
+${#dates.second(date)}                 // also arraySecond(...), listSecond(...), etc.
+${#dates.millisecond(date)}            // also arrayMillisecond(...), listMillisecond(...), etc.
+
+/*
+ * コンポーネントを指定して日付オブジェクト（java.util.Date）を作成します
+ */
+${#dates.create(year,month,day)}
+${#dates.create(year,month,day,hour,minute)}
+${#dates.create(year,month,day,hour,minute,second)}
+${#dates.create(year,month,day,hour,minute,second,millisecond)}
+
+/*
+ * 現在日時の日付オブジェクト（java.util.Date）を作成します
+ */
+${#dates.createNow()}
+${#dates.createNowForTimeZone()}
+
+/*
+ * 現在日の日付のオブジェクト（java.util.Date）を作成します
+ * （時間は00:00に設定されます）
+ */
+${#dates.createToday()}
+${#dates.createTodayForTimeZone()}
+```
+
+
