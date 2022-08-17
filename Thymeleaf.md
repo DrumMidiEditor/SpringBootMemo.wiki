@@ -1097,14 +1097,14 @@ ${#sets.isEmpty(set)}
  */
 ${#sets.contains(set, element)}
 ${#sets.containsAll(set, elements)}
-マップ
-#maps：マップに対するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Maps
- * ======================================================================
- */
 
+
+### マップ操作
+
+org.thymeleaf.expression.Maps  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Maps.html  
+
+```HTML
 /*
  * サイズを計算
  */
@@ -1122,8 +1122,9 @@ ${#maps.containsKey(map, key)}
 ${#maps.containsAllKeys(map, keys)}
 ${#maps.containsValue(map, value)}
 ${#maps.containsAllValues(map, value)}
+```
 
-### 集約
+### 合計・平均値 計算
 
 配列やコレクションに対して、合計・平均の計算などを行う  
 
