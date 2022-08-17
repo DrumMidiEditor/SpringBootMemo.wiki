@@ -448,6 +448,112 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 
 
 
+
+
+
+基本オブジェクト
+#ctx：コンテキストオブジェクト。環境（スタンドアローンかウェブか）によってorg.thymeleaf.context.IContextまたはorg.thymeleaf.context.IWebContextの実装になります。
+
+このオブジェクトの同意語として#varsと#rootがありますが#ctxの利用を推奨しています。
+
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.context.IContext
+ * ======================================================================
+ */
+
+${#ctx.locale}
+${#ctx.variableNames}
+
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.context.IWebContext
+ * ======================================================================
+ */
+
+${#ctx.request}
+${#ctx.response}
+${#ctx.session}
+${#ctx.servletContext}
+#locale：現在のリクエストに関連付けられているjava.util.Localeへの直接アクセス。
+${#locale}
+リクエスト/セッション属性などに対するウェブコンテキストネームスペース
+ウェブ環境でThymeleafを使っている場合には、リクエストパラメーター、セッション属性、アプリケーション属性にアクセスするための一連のショートカットが用意されています。
+
+これらはコンテキストオブジェクトではなく、コンテキストに対して変数として追加されたマップです。ですので#を使いません。ある意味で名前空間のように振る舞います。
+
+param：リクエストパラメーターを取得するために使用します。${param.foo}はfooリクエストパラメーターの値を持つString[]です。ですので、最初の値を取得するために普通は${param.foo[0]}を使用します。
+/*
+ * ============================================================================
+ * See javadoc API for class org.thymeleaf.context.WebRequestParamsVariablesMap
+ * ============================================================================
+ */
+
+${param.foo}              // 'foo'リクエストパラメーターの値を持つString[]を取得
+${param.size()}
+${param.isEmpty()}
+${param.containsKey('foo')}
+...
+session：セッション属性を取得。
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.context.WebSessionVariablesMap
+ * ======================================================================
+ */
+
+${session.foo}                 // 'foo'セッション属性を取得
+${session.size()}
+${session.isEmpty()}
+${session.containsKey('foo')}
+...
+application：アプリケーション/サーブレットコンテキスト属性を取得。
+/*
+ * =============================================================================
+ * See javadoc API for class org.thymeleaf.context.WebServletContextVariablesMap
+ * =============================================================================
+ */
+
+${application.foo}              // 'foo'サーブレットコンテキスト属性を取得
+${application.size()}
+${application.isEmpty()}
+${application.containsKey('foo')}
+...
+リクエスト属性にアクセスする際には（リクエストパラメーターとは対照的に）名前空間を指定する必要がない ことに注意してください。なぜなら、全てのリクエスト属性は自動的にコンテキストルートの変数としてコンテキストに追加されるからです：
+
+${myRequestAttribute}
+ウェブコンテキストオブジェクト
+ウェブ環境の場合は、次のようなオブジェクトにも直接アクセスすることができます（これらはオブジェクトであって、マップや名前空間ではないことに注意して下さい）:
+
+### request
+
+javax.servlet.http.HttpServletRequest  
+
+```HTML
+${#request.getAttribute('foo')}
+${#request.getParameter('foo')}
+${#request.getContextPath()}
+${#request.getRequestName()}
+```
+
+### session
+
+javax.servlet.http.HttpSession  
+
+```HTML
+${#session.getAttribute('foo')}
+${#session.id}
+${#session.lastAccessedTime}
+```
+
+### servletContext
+
+javax.servlet.ServletContext  
+
+```HTML
+${#servletContext.getAttribute('foo')}
+${#servletContext.contextPath}
+```
+
 ### 実行情報  
 
 class org.thymeleaf.expression.ExecutionInfo  
