@@ -528,5 +528,15 @@ ${#uris.unescapeQueryParam(uri)}
 ${#uris.unescapeQueryParam(uri, encoding)}
 ```
 
+### 型変換  
 
+org.thymeleaf.expression.Conversions  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expression/Conversions.html  
 
+```HTML
+/*
+ * 'object'値を指定されたクラスへ変換します。
+ */
+${#conversions.convert(object, 'java.util.TimeZone')}
+${#conversions.convert(object, targetClass)}
+```
