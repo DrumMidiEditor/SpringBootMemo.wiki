@@ -692,3 +692,115 @@ ${#calendars.createNowForTimeZone()}
 ${#calendars.createToday()}
 ${#calendars.createTodayForTimeZone()}
 ```
+
+### 数値
+
+org.thymeleaf.expression.Numbers  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Numbers.html  
+
+```HTML
+/*
+ * ==========================
+ * 整数値のフォーマット
+ * ==========================
+ */
+
+/*
+ * 整数の最小桁数を設定します。
+ * 配列・リスト・セットにも対応しています
+ */
+${#numbers.formatInteger(num,3)}
+${#numbers.arrayFormatInteger(numArray,3)}
+${#numbers.listFormatInteger(numList,3)}
+${#numbers.setFormatInteger(numSet,3)}
+
+
+/*
+ * 整数の最小桁数と千の位の区切り文字を設定します：
+ * 'POINT'、'COMMA'、'WHITESPACE'、'NONE'または'DEFAULT'（ロケールに依存）。
+ * 配列・リスト・セットにも対応しています
+ */
+${#numbers.formatInteger(num,3,'POINT')}
+${#numbers.arrayFormatInteger(numArray,3,'POINT')}
+${#numbers.listFormatInteger(numList,3,'POINT')}
+${#numbers.setFormatInteger(numSet,3,'POINT')}
+
+
+/*
+ * ==========================
+ * 小数値のフォーマット
+ * ==========================
+ */
+
+/*
+ * 整数部の最小桁数と、小数部の桁数（固定）を設定します。
+ * 配列・リスト・セットにも対応しています
+ */
+${#numbers.formatDecimal(num,3,2)}
+${#numbers.arrayFormatDecimal(numArray,3,2)}
+${#numbers.listFormatDecimal(numList,3,2)}
+${#numbers.setFormatDecimal(numSet,3,2)}
+
+/*
+ * 整数部の最小桁数と、小数部の桁数（固定）、小数点の文字を設定します。
+ * 配列・リスト・セットにも対応しています
+ */
+${#numbers.formatDecimal(num,3,2,'COMMA')}
+${#numbers.arrayFormatDecimal(numArray,3,2,'COMMA')}
+${#numbers.listFormatDecimal(numList,3,2,'COMMA')}
+${#numbers.setFormatDecimal(numSet,3,2,'COMMA')}
+
+/*
+ * 整数部の最小桁数と、小数部の桁数（固定）、小数点の文字、千の位の区切り文字を設定します。
+ * 配列・リスト・セットにも対応しています
+ */
+${#numbers.formatDecimal(num,3,'POINT',2,'COMMA')}
+${#numbers.arrayFormatDecimal(numArray,3,'POINT',2,'COMMA')}
+${#numbers.listFormatDecimal(numList,3,'POINT',2,'COMMA')}
+${#numbers.setFormatDecimal(numSet,3,'POINT',2,'COMMA')}
+
+
+/*
+ * =====================
+ * 通貨のフォーマット
+ * =====================
+ */
+
+${#numbers.formatCurrency(num)}
+${#numbers.arrayFormatCurrency(numArray)}
+${#numbers.listFormatCurrency(numList)}
+${#numbers.setFormatCurrency(numSet)}
+
+
+/*
+ * ======================
+ * パーセントのフォーマット
+ * ======================
+ */
+
+${#numbers.formatPercent(num)}
+${#numbers.arrayFormatPercent(numArray)}
+${#numbers.listFormatPercent(numList)}
+${#numbers.setFormatPercent(numSet)}
+
+/*
+ * 整数部の最小桁数と、小数部の桁数（固定）を設定します。
+ */
+${#numbers.formatPercent(num, 3, 2)}
+${#numbers.arrayFormatPercent(numArray, 3, 2)}
+${#numbers.listFormatPercent(numList, 3, 2)}
+${#numbers.setFormatPercent(numSet, 3, 2)}
+
+
+/*
+ * ===============
+ * ユーティリティーメソッド
+ * ===============
+ */
+
+/*
+ * xからyまでの整数のシーケンス（配列）を作成します
+ */
+${#numbers.sequence(from,to)}
+${#numbers.sequence(from,to,step)}
+```
