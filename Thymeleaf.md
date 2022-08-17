@@ -451,35 +451,28 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 
 
 
-基本オブジェクト
-#ctx：コンテキストオブジェクト。環境（スタンドアローンかウェブか）によってorg.thymeleaf.context.IContextまたはorg.thymeleaf.context.IWebContextの実装になります。
+### コンテキストオブジェクト
 
-このオブジェクトの同意語として#varsと#rootがありますが#ctxの利用を推奨しています。
+環境（スタンドアローンかウェブか）によって  
+org.thymeleaf.context.IContext または org.thymeleaf.context.IWebContext の実装になります。  
 
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.context.IContext
- * ======================================================================
- */
+このオブジェクトの同意語として#varsと#rootがありますが#ctxの利用を推奨しています。  
 
+```HTML
+/* class org.thymeleaf.context.IContext */
 ${#ctx.locale}
 ${#ctx.variableNames}
 
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.context.IWebContext
- * ======================================================================
- */
-
+/* org.thymeleaf.context.IWebContext */
 ${#ctx.request}
 ${#ctx.response}
 ${#ctx.session}
 ${#ctx.servletContext}
 #locale：現在のリクエストに関連付けられているjava.util.Localeへの直接アクセス。
 ${#locale}
+```
 
-
-### リクエスト/セッション属性などに対するウェブコンテキストネームスペース
+### ウェブコンテキストネームスペース
 
 ウェブ環境でThymeleafを使っている場合には、  
 リクエストパラメーター、セッション属性、アプリケーション属性にアクセスするための  
