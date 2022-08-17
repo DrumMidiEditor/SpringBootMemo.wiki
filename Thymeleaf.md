@@ -1122,14 +1122,15 @@ ${#maps.containsKey(map, key)}
 ${#maps.containsAllKeys(map, keys)}
 ${#maps.containsValue(map, value)}
 ${#maps.containsAllValues(map, value)}
-集約
-#aggregates：配列やコレクションに対する集約を生成するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Aggregates
- * ======================================================================
- */
 
+### 集約
+
+配列やコレクションに対して、合計・平均の計算などを行う  
+
+org.thymeleaf.expression.Aggregates  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expression/Aggregates.html  
+
+```HTML
 /*
  * 合計値を計算。配列またはコレクションが空の場合はnullを返します
  */
@@ -1141,11 +1142,11 @@ ${#aggregates.sum(collection)}
  */
 ${#aggregates.avg(array)}
 ${#aggregates.avg(collection)}
-ID
+```
 
-### ids
+### ループ処理内での id属性定義
 
-（繰り返し処理の中などで）繰り返し登場するid属性を扱うためのユーティリティーメソッド群
+ループ処理でタグのid属性の連番を指定する場合などに使用する  
 
 org.thymeleaf.expression.Ids  
 https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expression/Ids.html  
