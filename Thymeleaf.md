@@ -453,7 +453,7 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 class org.thymeleaf.expression.ExecutionInfo  
 https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.BETA03/org/thymeleaf/expression/ExecutionInfo.html  
 
-```Java
+```HTML
 /*
  * 「葉」のテンプレートの名前とモードを返します。処理中のイベントがパースされた
  * テンプレートのことです。例えば、このコードがルートテンプレート"A"ではなく、
@@ -488,5 +488,45 @@ ${#execInfo.templateModes}
  */
 ${#execInfo.templateStack}
 ```
+
+### URI/URL
+
+org.thymeleaf.expression.Uris  
+https://www.thymeleaf.org/apidocs/thymeleaf/2.1.6.RELEASE/org/thymeleaf/expression/Uris.html  
+
+```HTML
+/*
+ * URI/URLパスとしてエスケープ/アンエスケープします
+ */
+${#uris.escapePath(uri)}
+${#uris.escapePath(uri, encoding)}
+${#uris.unescapePath(uri)}
+${#uris.unescapePath(uri, encoding)}
+
+/*
+ * URI/URLパスセグメント（'/'シンボルの間）としてエスケープ/アンエスケープします
+ */
+${#uris.escapePathSegment(uri)}
+${#uris.escapePathSegment(uri, encoding)}
+${#uris.unescapePathSegment(uri)}
+${#uris.unescapePathSegment(uri, encoding)}
+
+/*
+ * フラグメント識別子（#frag）としてエスケープ/アンエスケープします
+ */
+${#uris.escapeFragmentId(uri)}
+${#uris.escapeFragmentId(uri, encoding)}
+${#uris.unescapeFragmentId(uri)}
+${#uris.unescapeFragmentId(uri, encoding)}
+
+/*
+ * クエリパラメーター（?var=value）としてエスケープ/アンエスケープします
+ */
+${#uris.escapeQueryParam(uri)}
+${#uris.escapeQueryParam(uri, encoding)}
+${#uris.unescapeQueryParam(uri)}
+${#uris.unescapeQueryParam(uri, encoding)}
+```
+
 
 
