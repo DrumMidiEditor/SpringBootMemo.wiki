@@ -118,6 +118,326 @@ public MessageSource messageSource()
 
 
 
+	<!-- クエリパラメータを設定する
+			パスにクエリパラメータを設定するには、パスの末尾に丸括弧（() ）で括った
+			キーバリューの組み合わせを記述する
+			複数指定する場合は、カンマ区切りで列挙する
+			URL エンコーディングは自動的に行われる	
+			
+		    public String hello(Model model) {
+		        model.addAttribute("paramValue", "PARAM VALUE");
+		        return "hello";
+		    }			
+		    
+		    /thymeleaf/foo/bar?hoge=HOGE&paramValue=PARAM%20VALUE
+	-->
+	[[@{/foo/bar(hoge='HOGE', paramValue=${paramValue})}]]
+
+	<!-- パスに変数を埋め込む -->
+	[[@{/foo/{pathValue}/bar(pathValue=123)}]]
+	
+
+	<!-- 暗黙的に参照できるオブジェクト -->
+	<div>
+		<!-- #httpServletRequest は HttpServletRequest オブジェクトそのもの -->
+		<span th:text="${#httpServletRequest}"></span>
+		<!-- #httpSession は、 HttpSession オブジェクトそのものを参照する -->
+		<span th:text="${#httpSession}"></span>
+		<!-- param はリクエストパラメータを保持したオブジェクト -->
+		<span th:text="${param}"></span>
+		<!-- session は HttpSession に保存された属性情報 -->
+		<span th:text="${session}"></span>
+		<!-- application は ServletContext に保存された属性情報 -->
+		<span th:text="${application}"></span>
+		
+		<!-- 
+			param, session, application は Map のように参照することができる
+			param['parameterName'] など		
+			
+			# の有る無しの違い
+				httpServletRequest は # が頭についていて、 session や param はついていない
+				この違いは、そのオブジェクトがコンテキスト上のどこに保存されているかによる
+				# がついていない場合、その値は #vars という暗黙の変数から検索される
+		-->
+	</div>
+
+	<!-- オブジェクトの選択 -->
+	<div th:object="${hoge}">
+	    <div>name = [[*{name}]]</div>
+	    <div>value = [[*{value}]]</div>
+	</div>
+
+	<!-- ローカル変数の定義
+			th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
+			${} 式の中で参照できるようになる	
+	-->
+    <div th:with="message = 'Hello World!!'">
+        message = [[${message}]]
+    </div>
+
+	<!-- 条件による表示・非表示の切り替え
+			偽と評価される値
+				boolean の false
+				数値の 0
+				null
+				文字列の "false", "off", "no"	
+	 -->
+    <h1 th:if="${flag}">flag is true</h1>
+    <h1 th:if="${!flag}">flag is false</h1>
+
+	<!-- 繰り返し処理 -->
+    <ul>
+        <li th:each="element : ${list}">[[${element}]]</li>
+    </ul> 
+
+	<!-- Map の繰り返し -->
+    <ul>
+        <li th:each="entry : ${map}">
+            key=[[${entry.key}]], value=[[${entry.value}]]
+        </li>
+    </ul>	
+
+	<!-- List, Map 以外を繰り返し処理した場合 -->	
+    <ul>
+        <li th:each="element : 'text'">[[${element}]]</li>
+    </ul>	
+	
+	<!-- 繰り返しのステータスの参照
+			th:each="【各要素】, 【ステータス変数】 : 【繰り返す対象】"
+			
+				index	現在のループインデックス（0 はじまり）
+				count	現在のループカウント（1 はじまり）
+				size	繰り返し対象オブジェクトのサイズ
+				current	現在の繰り返し要素
+				even	現在の要素が偶数かどうか（真偽値）
+				odd		現在の要素が奇数かどうか（真偽値）
+				first	現在の要素が先頭かどうか（真偽値）
+				last	現在の要素が末尾かどうか（真偽値）			
+	-->
+    <ul>
+        <li th:each="element, status : ${list}">
+            index 	= [[${status.index}]],
+            count 	= [[${status.count}]],
+            size 	= [[${status.size}]],
+            current = [[${status.current}]],
+            even 	= [[${status.even}]],
+            odd 	= [[${status.odd}]],
+            first 	= [[${status.first}]],
+            last 	= [[${status.last}]]
+        </li>
+    </ul>	
+	
+	<!-- <th:block> タグは、レンダリング後からは完全に消去される
+			Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
+			<div> タグを増やすといったことが不要になる
+	 -->
+    <th:block th:each="element : ${list}">
+        <h2>[[${element}]]</h2>
+    </th:block>	
+	
+	<!-- 他のテンプレートを埋め込む
+			他のテンプレートを埋め込むには th:insert を使用する
+			v2.x の頃は th:include があったが、 v3.x では非推奨となっている
+			
+			値には、埋め込むテンプレートを指定する
+			
+			ここで指定する値は、コントローラクラスの戻り値から
+			テンプレートファイルを解決するときと同じロジックが適用されるので、それに合わせる
+			th:insert の値では式を利用することもできる（th:insert="fragment/${name}"）	
+	-->	
+    <div id="foo" th:insert="fragment/embedded"></div>
+	
+	embedded.html
+	    <h2>embedded</h2>
+	
+	<!-- 埋め込むフラグメントを指定する 
+			th:insert で、 【テンプレート名】 :: 【埋め込むフラグメント名】 と指定することで、
+			指定したテンプレートの指定したフラグメントだけを埋め込むことができる	
+	-->
+	<div id="foo" th:insert="fragment/embedded :: fuga"></div>
+	
+	embedded.html
+	    <span th:fragment="hoge">hoge</span>
+	    <span th:fragment="fuga">fuga</span>	
+	
+	<!-- th:replace で完全に置き換える 
+			th:insert  の場合、埋め込み元（fragment.html）側のタグの中に、
+			                   埋め込み対象（embedded.html）のタグの中身
+			                   （th:fragment を付与したタグの子要素）が埋め込まれる
+			th:replace の場合、埋め込み元（fragment.html）側のタグが、
+			                   埋め込み対象（embedded.html）のタグそのもの
+			                   （th:fragment を付与したタグそのもの）で置き換えられる	
+	-->
+    <div id="foo" th:insert ="fragment/embedded :: hoge"></div>
+    <div id="bar" th:replace="fragment/embedded :: hoge"></div>	
+	
+	<!-- フラグメントにパラメータを渡す -->
+	<div th:insert="fragment/embedded :: hoge('HOGE', 'FUGA')"></div>
+	
+	embedded.html
+	    <span th:fragment="hoge(p1, p2)">
+	        p1 = [[${p1}]], p2 = [[${p2}]]
+	    </span>
+
+	<!-- Thymeleaf Layout Dialect 
+			フラグメントは個々のページに共通部品を埋め込む形だった。
+			今度は逆に、共通レイアウト（ヘッダーやフッター）に対して自ページを埋め込む。
+			
+			この処理自体は標準機能だけでは実現できず、 
+			thymeleaf-layout-dialect という拡張機能を入れる必要がある。	
+	
+			build.gradle
+				ext['thymeleaf.version'] = '3.0.7.RELEASE'
+				ext['thymeleaf-layout-dialect.version'] = '2.2.2'	
+	-->
+	layout.html
+        <h1>Common Layout</h1>
+        <section layout:fragment="content">
+        </section>
+
+	content.html
+		<!-- 
+			layout:decorate でレイアウトを定義したテンプレートを指定する
+			値には v3.x で追加されたフラグメント式（fragment expression）を利用する
+			フラグメント式は ~{} という形式で記述し、テンプレートの位置を指定する
+			フラグメント式の書式は、 th:insert で指定したものとだいたい一緒
+		
+			<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+			      layout:decorate="~{layout/layout}">
+			    <body>
+			        <section layout:fragment="content">
+			            Content
+			        </section>
+			    </body>
+			</html>
+		-->
+
+	<!-- title の構築 -->
+	layout.html
+		<title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Layout</title>
+
+	content.html
+        <title>Content</title>
+        
+    Layout - Content となる。
+
+
+	<!-- 通常のコメント 
+		これは、普通の HTML コメントになる
+		レンダリング後もそのまま出力され、 HTML 上もただのコメントとして扱われる	
+	-->
+	<!-- standard html comment -->
+
+	<!-- パーサーレベルのコメント 
+		このコメントは、レンダリング時に完全に除去され、 HTML 上には存在しなくなる
+	-->
+    <!--/* -->
+        <h1 th:text="'parser level comment'"></h1>
+    <!-- */-->
+
+	<!-- プロトタイプのみのコメント 
+			ブラウザで直接開いた場合は単純な HTML のコメントとして扱われるが、 
+			Thymeleaf のレンダリングは対象になる
+			プロトタイプとしてはコメントとして扱うが、
+			実際にサーバー上で動かすときは Thymeleaf に処理させたい、といったときに使う	
+	-->
+    <!--/*/
+        <h1 th:text="'prototype comment'"></h1>
+    /*/-->
+	
+
+	<!-- メッセージリソース 
+	
+		    @Bean
+		    public MessageSource messageSource() {
+		        var messageSource = new ResourceBundleMessageSource();
+		        messageSource.setBasename("messages/Messages");
+		        messageSource.setDefaultEncoding("UTF-8");
+		        return messageSource;
+		    }	
+
+		Messages_ja.properties
+			foo.message=おはよう世界{0}
+			bar.message=さよなら世界
+	-->
+    <h1 th:text="#{foo.message('せかい')}"></h1>
+    <h1 th:text="#{bar.message}"></h1>
+
+
+
+
+
+
+
+
+
+	<!-- エラーメッセージの変更 -->
+
+
+
+
+
+    <button th:text="${myData}" ></button>
+    
+    <!-- ループ -->
+    <dl th:each="hoge : ${hogeList}">
+      <dt>id</dt>
+      <dd th:text="${hoge.id}"></dd>
+      <dt>value</dt>
+      <dd th:text="${hoge.value}"></dd>
+    </dl>    
+    
+    <!-- ローカル変数定義 -->    
+    <div th:with="firstPer=${persons[0]},secondPer=${persons[1]}">
+		<p>
+			The name of the first person is <span th:text="${firstPer.name}">Julius Caesar</span>.
+		</p>
+	</div>
+    
+    <!-- 比較・等価演算子
+    	gt（>）
+    	lt（<）
+    	ge（>=）
+    	le（<=）
+    	not（!）
+    	eq（==）
+    	neq/ne（!=）
+    -->
+    
+    <!-- if else -->
+	<div th:class="${row.even}? 'even' : 'odd'"></div>
+	
+	<!-- デフォルト式（エルビス演算子）: Nz, NVL と同じような機能 -->
+	<div th:object="${session.user}">
+  		<p>Age: <span th:text="*{age}?: '(no age specified)'">27</span>.</p>
+	</div>
+		
+	<!-- 処理なしトークン。「_」の場合、何も処理しない -->
+	<span th:text="${user.name} ?: _">no user authenticated</span>
+		
+	<!-- 
+		ser.lastAccessDateがjava.util.Calendar型だったとしましょう。
+		もしコンバージョンサービス（IStandardConversionServiceの実装）が登録されていて、
+		Calendar -> Stringに対する有効な変換が含まれている場合は、それが適用されます。
+
+		IStandardConversionServiceのデフォルト実装（StandardConversionServiceクラス）は、
+		単純にどんなオブジェクトに対しても.toString()を実行してStringに変換します。
+		独自コンバージョンサービス実装をどのように登録するかについてのより
+		詳細な情報は設定についてもっとのセクションを参照してください。	
+	 -->
+	<div th:text="${{user.lastAccessDate}}">...</div>	
+		
+	<!-- プリプロセッシング
+		プリプロセッシングとは、通常の式よりも先に評価されるということです。
+		それによって、最終的に実行される実際の式を変更することができます。	
+	 -->
+	article.text=@myapp.translator.Translator@translateToSpanish({0})
+		
+	<p th:text="${__#{article.text('textVar')}__}">Some text here...</p>
+		
+		
+		
+		
 
 
 
