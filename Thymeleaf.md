@@ -804,3 +804,366 @@ ${#numbers.setFormatPercent(numSet, 3, 2)}
 ${#numbers.sequence(from,to)}
 ${#numbers.sequence(from,to,step)}
 ```
+
+文字列
+#strings：String オブジェクトに対するユーティリティーメソッド群：
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Strings
+ * ======================================================================
+ */
+
+/*
+ * null安全なtoString()
+ */
+${#strings.toString(obj)}                           // also array*, list* and set*
+
+/*
+ * 文字列が空（またはnull）かどうかをチェックします。チェック前にtrim()処理をします。
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.isEmpty(name)}
+${#strings.arrayIsEmpty(nameArr)}
+${#strings.listIsEmpty(nameList)}
+${#strings.setIsEmpty(nameSet)}
+
+/*
+ * 'isEmpty()'を実行してfalseの場合はその文字列を返し
+ * trueの場合は指定されたデフォルト文字列を返します
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.defaultString(text,default)}
+${#strings.arrayDefaultString(textArr,default)}
+${#strings.listDefaultString(textList,default)}
+${#strings.setDefaultString(textSet,default)}
+
+/*
+ * 文字列にフラグメントが含まれているかどうかをチェックします
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.contains(name,'ez')}                     // also array*, list* and set*
+${#strings.containsIgnoreCase(name,'ez')}           // also array*, list* and set*
+
+/*
+ * 文字列が指定されたフラグメントで始まっているかどうかまたは
+ * 終わっているかどうかをチェックします
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.startsWith(name,'Don')}                  // also array*, list* and set*
+${#strings.endsWith(name,endingFragment)}           // also array*, list* and set*
+
+/*
+ * 部分文字列関連の処理
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.indexOf(name,frag)}                      // also array*, list* and set*
+${#strings.substring(name,3,5)}                     // also array*, list* and set*
+${#strings.substringAfter(name,prefix)}             // also array*, list* and set*
+${#strings.substringBefore(name,suffix)}            // also array*, list* and set*
+${#strings.replace(name,'las','ler')}               // also array*, list* and set*
+
+/*
+ * 先頭への追加と末尾への追加
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.prepend(str,prefix)}                     // also array*, list* and set*
+${#strings.append(str,suffix)}                      // also array*, list* and set*
+
+/*
+ * 大文字小文字変換
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.toUpperCase(name)}                       // also array*, list* and set*
+${#strings.toLowerCase(name)}                       // also array*, list* and set*
+
+/*
+ * 分割と結合
+ */
+${#strings.arrayJoin(namesArray,',')}
+${#strings.listJoin(namesList,',')}
+${#strings.setJoin(namesSet,',')}
+${#strings.arraySplit(namesStr,',')}                // returns String[]
+${#strings.listSplit(namesStr,',')}                 // returns List<String>
+${#strings.setSplit(namesStr,',')}                  // returns Set<String>
+
+/*
+ * トリム
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.trim(str)}                               // also array*, list* and set*
+
+/*
+ * 長さの計算
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.length(str)}                             // also array*, list* and set*
+
+/*
+ * 与えられたテキストが最大サイズnになるよう省略処理をします。
+ * もしテキストがそれよりも大きい場合は、切り取られて最後に"..."がつきます。
+ * 配列・リスト・セットにも対応しています
+ */
+${#strings.abbreviate(str,10)}                      // also array*, list* and set*
+
+/*
+ * 最初の文字を大文字に変換（とその逆）
+ */
+${#strings.capitalize(str)}                         // also array*, list* and set*
+${#strings.unCapitalize(str)}                       // also array*, list* and set*
+
+/*
+ * 単語の最初の文字を大文字に変換
+ */
+${#strings.capitalizeWords(str)}                    // also array*, list* and set*
+${#strings.capitalizeWords(str,delimiters)}         // also array*, list* and set*
+
+/*
+ * 文字列のエスケープ
+ */
+${#strings.escapeXml(str)}                          // also array*, list* and set*
+${#strings.escapeJava(str)}                         // also array*, list* and set*
+${#strings.escapeJavaScript(str)}                   // also array*, list* and set*
+${#strings.unescapeJava(str)}                       // also array*, list* and set*
+${#strings.unescapeJavaScript(str)}                 // also array*, list* and set*
+
+/*
+ * null安全な比較と連結
+ */
+${#strings.equals(first, second)}
+${#strings.equalsIgnoreCase(first, second)}
+${#strings.concat(values...)}
+${#strings.concatReplaceNulls(nullValue, values...)}
+
+/*
+ * random
+ */
+${#strings.randomAlphanumeric(count)}
+オブジェクト
+#objects：一般的なオブジェクトに対するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Objects
+ * ======================================================================
+ */
+
+/*
+ * nullでなければobjを、nullの場合は指定されたデフォルト値を返します
+ * 配列・リスト・セットにも対応しています
+ */
+${#objects.nullSafe(obj,default)}
+${#objects.arrayNullSafe(objArray,default)}
+${#objects.listNullSafe(objList,default)}
+${#objects.setNullSafe(objSet,default)}
+真偽値
+#bools：真偽値評価に対するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Bools
+ * ======================================================================
+ */
+
+/*
+ * th:ifタグと同じように条件を評価します（条件の評価の章を後で参照してください）。
+ * 配列・リスト・セットにも対応しています
+ */
+${#bools.isTrue(obj)}
+${#bools.arrayIsTrue(objArray)}
+${#bools.listIsTrue(objList)}
+${#bools.setIsTrue(objSet)}
+
+/*
+ * 否定の評価
+ * 配列・リスト・セットにも対応しています
+ */
+${#bools.isFalse(cond)}
+${#bools.arrayIsFalse(condArray)}
+${#bools.listIsFalse(condList)}
+${#bools.setIsFalse(condSet)}
+
+/*
+ * 評価してAND演算子を適用
+ * 配列・リスト・セットをパラメーターとして受け取ります
+ */
+${#bools.arrayAnd(condArray)}
+${#bools.listAnd(condList)}
+${#bools.setAnd(condSet)}
+
+/*
+ * 評価してOR演算子を適用
+ * 配列・リスト・セットをパラメーターとして受け取ります
+ */
+${#bools.arrayOr(condArray)}
+${#bools.listOr(condList)}
+${#bools.setOr(condSet)}
+配列
+#arrays：配列に対するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Arrays
+ * ======================================================================
+ */
+
+/*
+ * コンポーネントクラスを推測して配列に変換します。
+ * 結果の配列が空もしくは、対象オブジェクトに複数のクラスが含まれる場合Object[]を返します。
+ */
+${#arrays.toArray(object)}
+
+/*
+ * コンポーネントクラスを指定して配列に変換
+ */
+${#arrays.toStringArray(object)}
+${#arrays.toIntegerArray(object)}
+${#arrays.toLongArray(object)}
+${#arrays.toDoubleArray(object)}
+${#arrays.toFloatArray(object)}
+${#arrays.toBooleanArray(object)}
+
+/*
+ * 長さを計算
+ */
+${#arrays.length(array)}
+
+/*
+ * 配列が空かどうかをチェック
+ */
+${#arrays.isEmpty(array)}
+
+/*
+ * 1つまたは複数の要素が配列に含まれているかどうかをチェック
+ */
+${#arrays.contains(array, element)}
+${#arrays.containsAll(array, elements)}
+リスト
+#lists：リストに対するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Lists
+ * ======================================================================
+ */
+
+/*
+ * リストに変換
+ */
+${#lists.toList(object)}
+
+/*
+ * サイズを計算
+ */
+${#lists.size(list)}
+
+/*
+ * リストが空かどうかをチェック
+ */
+${#lists.isEmpty(list)}
+
+/*
+ * 1つまたは複数の要素がリストに含まれているかどうかをチェック
+ */
+${#lists.contains(list, element)}
+${#lists.containsAll(list, elements)}
+
+/*
+ * 与えられたリストのコピーをソート。リストのメンバーがcomparableを実装しているか
+ * またはcomparatorが指定されている必要があります。
+ */
+${#lists.sort(list)}
+${#lists.sort(list, comparator)}
+セット
+#sets：セットに対するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Sets
+ * ======================================================================
+ */
+
+/*
+ * セットに変換
+ */
+${#sets.toSet(object)}
+
+/*
+ * サイズを計算
+ */
+${#sets.size(set)}
+
+/*
+ * セットが空かどうかをチェック
+ */
+${#sets.isEmpty(set)}
+
+/*
+ * 1つまたは複数の要素がセットに含まれているかどうかをチェック
+ */
+${#sets.contains(set, element)}
+${#sets.containsAll(set, elements)}
+マップ
+#maps：マップに対するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Maps
+ * ======================================================================
+ */
+
+/*
+ * サイズを計算
+ */
+${#maps.size(map)}
+
+/*
+ * マップが空かどうかをチェック
+ */
+${#maps.isEmpty(map)}
+
+/*
+ * キーや値がマップに含まれているかどうかをチェック
+ */
+${#maps.containsKey(map, key)}
+${#maps.containsAllKeys(map, keys)}
+${#maps.containsValue(map, value)}
+${#maps.containsAllValues(map, value)}
+集約
+#aggregates：配列やコレクションに対する集約を生成するユーティリティーメソッド群
+/*
+ * ======================================================================
+ * See javadoc API for class org.thymeleaf.expression.Aggregates
+ * ======================================================================
+ */
+
+/*
+ * 合計値を計算。配列またはコレクションが空の場合はnullを返します
+ */
+${#aggregates.sum(array)}
+${#aggregates.sum(collection)}
+
+/*
+ * 平均を計算。配列またはコレクションが空の場合はnullを返します
+ */
+${#aggregates.avg(array)}
+${#aggregates.avg(collection)}
+ID
+
+### ids
+
+（繰り返し処理の中などで）繰り返し登場するid属性を扱うためのユーティリティーメソッド群
+
+org.thymeleaf.expression.Ids  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expression/Ids.html  
+
+```HTML
+/*
+ * 通常は th:id属性に使用されます。
+ * id属性値にカウンターの値を加えるので、繰り返し処理の中でもユニークな値を持つことができます。
+ */
+${#ids.seq('someId')}
+
+/*
+ * 通常は<label>タグの中のth:for属性に使用されます。
+ * #ids.seq(...)関数で生成されたidをラベルから参照することができます。
+ *
+ * <label>が#ids.seq(...)関数を持った要素の前にあるか後ろにあるかによって、
+ * "next"（ラベルが"seq"の前の場合）または"prev"（ラベルが"seq"の後の場合）関数を呼び出します。
+ */
+${#ids.next('someId')}
+${#ids.prev('someId')}
+```
