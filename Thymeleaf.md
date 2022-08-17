@@ -73,7 +73,7 @@ public MessageSource messageSource()
 <span th:text="'some text' + '!!'"></span>
 
 <!-- 文字列内にリテラル埋込 -->
-span th:text="|Hello ${message}|"></span>
+<span th:text="|Hello ${message}|"></span>
 
 <!-- 算術演算子：　* / + - % を使用可 -->
 <span th:text="(30 * 20 + 10 / 5 - 1) % 3"></span>
@@ -100,6 +100,27 @@ span th:text="|Hello ${message}|"></span>
 4: <span th:text="true　?: 'd'"></span><br>
 5: <span th:text="false ?: 'e'"></span><br>
 6: <span th:text="null　?: 'f'"></span><br>
+
+<!-- 相対パス -->
+@{foo/bar} = [[@{foo/bar}]]
+
+<!-- コンテキストパスからの相対パス -->
+@{/foo/bar} = [[@{/foo/bar}]]
+
+<!-- サーバーのルートからの相対パス -->
+@{~/foo/bar} = [[@{~/foo/bar}]]
+
+<!-- 絶対パス -->
+@{http://localhost:8080/foo/bar} = [[@{http://localhost:8080/foo/bar}]]
+
+<!-- プロトコル相対パス -->
+@{//localhost:8080/foo/bar} = [[@{//localhost:8080/foo/bar}]]
+
+
+
+
+
+
 
 ```
 
