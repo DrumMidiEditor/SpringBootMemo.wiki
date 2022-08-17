@@ -21,6 +21,41 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 <p th:text="#{home.welcome}">Welcome to our grocery store!</p>
 ```
 
+org.thymeleaf.expression.Messages  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.BETA03/org/thymeleaf/expression/Messages.html  
+
+#message で呼び出す  
+```HTML
+/*
+ * 外部化メッセージを取得します。単一のキー、単一のキーと引数、キーの配列/リスト/セット
+ * （この場合は外部化メッセージの配列/リスト/セットを返します）を渡すことができます。
+ * メッセージが見つからない場合は、デフォルトメッセージ（'??msgKey??'など）を返します。
+ */
+${#messages.msg('msgKey')}
+${#messages.msg('msgKey', param1)}
+${#messages.msg('msgKey', param1, param2)}
+${#messages.msg('msgKey', param1, param2, param3)}
+${#messages.msgWithParams('msgKey', new Object[] {param1, param2, param3, param4})}
+${#messages.arrayMsg(messageKeyArray)}
+${#messages.listMsg(messageKeyList)}
+${#messages.setMsg(messageKeySet)}
+
+/*
+ * 外部化メッセージまたはnullを取得します。指定されたキーに対するメッセージが
+ * 見つからない場合はデフォルトメッセージの代わりにnullを返します。
+ */
+${#messages.msgOrNull('msgKey')}
+${#messages.msgOrNull('msgKey', param1)}
+${#messages.msgOrNull('msgKey', param1, param2)}
+${#messages.msgOrNull('msgKey', param1, param2, param3)}
+${#messages.msgOrNullWithParams('msgKey', new Object[] {param1, param2, param3, param4})}
+${#messages.arrayMsgOrNull(messageKeyArray)}
+${#messages.listMsgOrNull(messageKeyList)}
+${#messages.setMsgOrNull(messageKeySet)}
+```
+
+
+
 Thymeleafでは org.thymeleaf.messageresolver.IMessageResolver を実装することで  
 外部化テキストの置き場所を自由に設定できます。  
 デフォルトでは、StandardMessageResolverクラスが使用される。  
@@ -141,53 +176,56 @@ public MessageSource messageSource()
 	[[@{/foo/{pathValue}/bar(pathValue=123)}]]
 	
 
-	<!-- 暗黙的に参照できるオブジェクト -->
-	<div>
-		<!-- #httpServletRequest は HttpServletRequest オブジェクトそのもの -->
-		<span th:text="${#httpServletRequest}"></span>
-		<!-- #httpSession は、 HttpSession オブジェクトそのものを参照する -->
-		<span th:text="${#httpSession}"></span>
-		<!-- param はリクエストパラメータを保持したオブジェクト -->
-		<span th:text="${param}"></span>
-		<!-- session は HttpSession に保存された属性情報 -->
-		<span th:text="${session}"></span>
-		<!-- application は ServletContext に保存された属性情報 -->
-		<span th:text="${application}"></span>
+<!-- 暗黙的に参照できるオブジェクト -->
+
+<!-- #httpServletRequest は HttpServletRequest オブジェクトそのもの -->
+<span th:text="${#httpServletRequest}"></span>
+
+<!-- #httpSession は、 HttpSession オブジェクトそのものを参照する -->
+<span th:text="${#httpSession}"></span>
+
+<!-- param はリクエストパラメータを保持したオブジェクト -->
+<span th:text="${param}"></span>
+
+<!-- session は HttpSession に保存された属性情報 -->
+<span th:text="${session}"></span>
+
+<!-- application は ServletContext に保存された属性情報 -->
+<span th:text="${application}"></span>
 		
-		<!-- 
-			param, session, application は Map のように参照することができる
-			param['parameterName'] など		
-			
-			# の有る無しの違い
-				httpServletRequest は # が頭についていて、 session や param はついていない
-				この違いは、そのオブジェクトがコンテキスト上のどこに保存されているかによる
-				# がついていない場合、その値は #vars という暗黙の変数から検索される
-		-->
-	</div>
+<!-- 
+param, session, application は Map のように参照することができる
+param['parameterName'] など		
+		
+# の有る無しの違い
+	httpServletRequest は # が頭についていて、 session や param はついていない
+	この違いは、そのオブジェクトがコンテキスト上のどこに保存されているかによる
+	# がついていない場合、その値は #vars という暗黙の変数から検索される
+-->
 
-	<!-- オブジェクトの選択 -->
-	<div th:object="${hoge}">
-	    <div>name = [[*{name}]]</div>
-	    <div>value = [[*{value}]]</div>
-	</div>
+<!-- オブジェクトの選択 -->
+<div th:object="${hoge}">
+    <div>name = [[*{name}]]</div>
+    <div>value = [[*{value}]]</div>
+</div>
 
-	<!-- ローカル変数の定義
-			th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
-			${} 式の中で参照できるようになる	
-	-->
-    <div th:with="message = 'Hello World!!'">
-        message = [[${message}]]
-    </div>
+<!-- ローカル変数の定義
+	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
+	${} 式の中で参照できるようになる	
+-->
+<div th:with="message = 'Hello World!!'">
+    message = [[${message}]]
+</div>
 
-	<!-- 条件による表示・非表示の切り替え
-			偽と評価される値
-				boolean の false
-				数値の 0
-				null
-				文字列の "false", "off", "no"	
-	 -->
-    <h1 th:if="${flag}">flag is true</h1>
-    <h1 th:if="${!flag}">flag is false</h1>
+<!-- 条件による表示・非表示の切り替え
+	偽と評価される値
+		boolean の false
+		数値の 0
+		null
+		文字列の "false", "off", "no"	
+ -->
+<h1 th:if="${flag}">flag is true</h1>
+<h1 th:if="${!flag}">flag is false</h1>
 
 <!-- 繰り返し処理 -->
 <ul>
@@ -350,39 +388,6 @@ public MessageSource messageSource()
     /*/-->
 	
 
-	<!-- メッセージリソース 
-	
-		    @Bean
-		    public MessageSource messageSource() {
-		        var messageSource = new ResourceBundleMessageSource();
-		        messageSource.setBasename("messages/Messages");
-		        messageSource.setDefaultEncoding("UTF-8");
-		        return messageSource;
-		    }	
-
-		Messages_ja.properties
-			foo.message=おはよう世界{0}
-			bar.message=さよなら世界
-	-->
-    <h1 th:text="#{foo.message('せかい')}"></h1>
-    <h1 th:text="#{bar.message}"></h1>
-
-
-
-
-
-
-
-
-
-	<!-- エラーメッセージの変更 -->
-
-
-
-
-
-    <button th:text="${myData}" ></button>
-    
     <!-- ループ -->
     <dl th:each="hoge : ${hogeList}">
       <dt>id</dt>
@@ -431,20 +436,57 @@ public MessageSource messageSource()
 	 -->
 	<div th:text="${{user.lastAccessDate}}">...</div>	
 		
-	<!-- プリプロセッシング
-		プリプロセッシングとは、通常の式よりも先に評価されるということです。
-		それによって、最終的に実行される実際の式を変更することができます。	
-	 -->
-	article.text=@myapp.translator.Translator@translateToSpanish({0})
+<!-- プリプロセッシング
+	プリプロセッシングとは、通常の式よりも先に評価されるということです。
+	それによって、最終的に実行される実際の式を変更することができます。	
+-->
+article.text=@myapp.translator.Translator@translateToSpanish({0})
 		
-	<p th:text="${__#{article.text('textVar')}__}">Some text here...</p>
-		
-		
-		
-		
-
-
-
+<p th:text="${__#{article.text('textVar')}__}">Some text here...</p>
 
 ```
+
+
+
+### 実行情報  
+
+class org.thymeleaf.expression.ExecutionInfo  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.BETA03/org/thymeleaf/expression/ExecutionInfo.html  
+
+```Java
+/*
+ * 「葉」のテンプレートの名前とモードを返します。処理中のイベントがパースされた
+ * テンプレートのことです。例えば、このコードがルートテンプレート"A"ではなく、
+ * 別のテンプレート"B"から"A"に挿入されたフラグメント上にある場合、
+ * "B"を名前として返し、Bのモードをテンプレートモードして返します。
+ */
+${#execInfo.templateName}
+${#execInfo.templateMode}
+
+/*
+ * 「ルート」テンプレートの名前とモードを返します。テンプレートエンジンに渡した
+ * 元々のテンプレートのことです。例えば、このコードがルートテンプレート"A"ではなく、
+ * 別のテンプレート"B"から"A"に挿入されたフラグメント上にある場合、
+ * "A"を名前として返し、Aのモードをテンプレートモードして返します。
+ */
+${#execInfo.processedTemplateName}
+${#execInfo.processedTemplateMode}
+
+/*
+ * 処理中のテンプレートのスタック（実際はList<String>またはList<TemplateMode>）
+ * を返します。最初の要素は'processedTemplate'（ルートテンプレート）、最後の要素は
+ * 「葉」のテンプレートになり、その間はルートから葉に至るまでに入れ子になって挿入され
+ * ている全てのフラグメントになります。
+ */
+${#execInfo.templateNames}
+${#execInfo.templateModes}
+
+/*
+ * 処理中のテンプレートのスタックを'templateNames'や'templateModes'と
+ * 同じような処理で（そして同じ順番で）返しますが、返す内容は
+ * テンプレートのメタデータ全てを保持するList<TemplateData>になります。
+ */
+${#execInfo.templateStack}
+```
+
 
