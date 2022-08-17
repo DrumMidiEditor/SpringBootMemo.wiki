@@ -1069,14 +1069,15 @@ ${#lists.containsAll(list, elements)}
  */
 ${#lists.sort(list)}
 ${#lists.sort(list, comparator)}
-セット
-#sets：セットに対するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Sets
- * ======================================================================
- */
 
+### セット
+
+重複しない順不同なコレクション？  
+
+org.thymeleaf.expression.Sets  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.1.RELEASE/index.html?org/thymeleaf/expression/Sets.html  
+
+```HTML
 /*
  * セットに変換
  */
@@ -1097,7 +1098,7 @@ ${#sets.isEmpty(set)}
  */
 ${#sets.contains(set, element)}
 ${#sets.containsAll(set, elements)}
-
+```
 
 ### マップ操作
 
