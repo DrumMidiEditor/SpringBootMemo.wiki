@@ -60,6 +60,10 @@ public MessageSource messageSource()
 ## メモ  
 
 ```HTML
+
+<!-- th:text を使わずに値を出力する場合 -->
+<span>[[${value}]]</span>
+
 <!-- 文字列 -->
 <span th:text="'some text'"></span>
 <!-- 数値 -->
@@ -185,55 +189,55 @@ public MessageSource messageSource()
     <h1 th:if="${flag}">flag is true</h1>
     <h1 th:if="${!flag}">flag is false</h1>
 
-	<!-- 繰り返し処理 -->
-    <ul>
-        <li th:each="element : ${list}">[[${element}]]</li>
-    </ul> 
+<!-- 繰り返し処理 -->
+<ul>
+    <li th:each="item : ${list}">[[${item}]]</li>
+</ul> 
 
-	<!-- Map の繰り返し -->
-    <ul>
-        <li th:each="entry : ${map}">
-            key=[[${entry.key}]], value=[[${entry.value}]]
-        </li>
-    </ul>	
+<!-- Map の繰り返し -->
+<ul>
+    <li th:each="item : ${map}">
+        key=[[${item.key}]], value=[[${item.value}]]
+    </li>
+</ul>	
 
-	<!-- List, Map 以外を繰り返し処理した場合 -->	
-    <ul>
-        <li th:each="element : 'text'">[[${element}]]</li>
-    </ul>	
+<!-- List, Map 以外を繰り返し処理した場合 -->	
+<ul>
+    <li th:each="item : 'text'">[[${item}]]</li>
+</ul>	
 	
-	<!-- 繰り返しのステータスの参照
-			th:each="【各要素】, 【ステータス変数】 : 【繰り返す対象】"
-			
-				index	現在のループインデックス（0 はじまり）
-				count	現在のループカウント（1 はじまり）
-				size	繰り返し対象オブジェクトのサイズ
-				current	現在の繰り返し要素
-				even	現在の要素が偶数かどうか（真偽値）
-				odd		現在の要素が奇数かどうか（真偽値）
-				first	現在の要素が先頭かどうか（真偽値）
-				last	現在の要素が末尾かどうか（真偽値）			
-	-->
-    <ul>
-        <li th:each="element, status : ${list}">
+<!-- 繰り返しのステータスの参照
+    th:each="【各要素】, 【ステータス変数】 : 【繰り返す対象】"
+
+	index	現在のループインデックス（0 はじまり）
+	count	現在のループカウント（1 はじまり）
+	size	繰り返し対象オブジェクトのサイズ
+	current	現在の繰り返し要素
+	even	現在の要素が偶数かどうか（真偽値）
+	odd	現在の要素が奇数かどうか（真偽値）
+	first	現在の要素が先頭かどうか（真偽値）
+	last	現在の要素が末尾かどうか（真偽値）			
+-->
+<ul>
+    <li th:each="item, status : ${list}">
             index 	= [[${status.index}]],
             count 	= [[${status.count}]],
             size 	= [[${status.size}]],
-            current = [[${status.current}]],
+            current     = [[${status.current}]],
             even 	= [[${status.even}]],
             odd 	= [[${status.odd}]],
             first 	= [[${status.first}]],
             last 	= [[${status.last}]]
-        </li>
-    </ul>	
+    </li>
+</ul>	
 	
-	<!-- <th:block> タグは、レンダリング後からは完全に消去される
-			Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
-			<div> タグを増やすといったことが不要になる
-	 -->
-    <th:block th:each="element : ${list}">
-        <h2>[[${element}]]</h2>
-    </th:block>	
+<!-- <th:block> タグは、レンダリング後からは完全に消去される
+	Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
+	<div> タグを増やすといったことが不要になる
+ -->
+<th:block th:each="item : ${list}">
+    <h2>[[${item}]]</h2>
+</th:block>	
 	
 	<!-- 他のテンプレートを埋め込む
 			他のテンプレートを埋め込むには th:insert を使用する
