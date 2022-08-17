@@ -805,14 +805,12 @@ ${#numbers.sequence(from,to)}
 ${#numbers.sequence(from,to,step)}
 ```
 
-文字列
-#strings：String オブジェクトに対するユーティリティーメソッド群：
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Strings
- * ======================================================================
- */
+### 文字列
 
+org.thymeleaf.expression.Strings  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Strings.html  
+
+```HTML
 /*
  * null安全なtoString()
  */
@@ -938,6 +936,7 @@ ${#strings.concatReplaceNulls(nullValue, values...)}
  * random
  */
 ${#strings.randomAlphanumeric(count)}
+```
 
 ### オブジェクト
 
