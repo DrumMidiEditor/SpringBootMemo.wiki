@@ -938,14 +938,13 @@ ${#strings.concatReplaceNulls(nullValue, values...)}
  * random
  */
 ${#strings.randomAlphanumeric(count)}
-オブジェクト
-#objects：一般的なオブジェクトに対するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Objects
- * ======================================================================
- */
 
+### オブジェクト
+
+org.thymeleaf.expression.Objects  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expression/Objects.html  
+
+```HTML
 /*
  * nullでなければobjを、nullの場合は指定されたデフォルト値を返します
  * 配列・リスト・セットにも対応しています
@@ -954,14 +953,14 @@ ${#objects.nullSafe(obj,default)}
 ${#objects.arrayNullSafe(objArray,default)}
 ${#objects.listNullSafe(objList,default)}
 ${#objects.setNullSafe(objSet,default)}
-真偽値
-#bools：真偽値評価に対するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Bools
- * ======================================================================
- */
+```
 
+### 真偽値
+
+org.thymeleaf.expression.Bools  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/org/thymeleaf/expression/Bools.html  
+
+```HTML
 /*
  * th:ifタグと同じように条件を評価します（条件の評価の章を後で参照してください）。
  * 配列・リスト・セットにも対応しています
@@ -995,14 +994,14 @@ ${#bools.setAnd(condSet)}
 ${#bools.arrayOr(condArray)}
 ${#bools.listOr(condList)}
 ${#bools.setOr(condSet)}
-配列
-#arrays：配列に対するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Arrays
- * ======================================================================
- */
+```
 
+### 配列
+
+org.thymeleaf.expression.Arrays  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.1.RELEASE/index.html?org/thymeleaf/expression/Arrays.html  
+
+```HTML
 /*
  * コンポーネントクラスを推測して配列に変換します。
  * 結果の配列が空もしくは、対象オブジェクトに複数のクラスが含まれる場合Object[]を返します。
@@ -1034,8 +1033,9 @@ ${#arrays.isEmpty(array)}
  */
 ${#arrays.contains(array, element)}
 ${#arrays.containsAll(array, elements)}
+```
 
-### リスト
+### コレクション：リスト
 
 org.thymeleaf.expression.Lists  
 https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Lists.html  
@@ -1070,7 +1070,7 @@ ${#lists.sort(list)}
 ${#lists.sort(list, comparator)}
 ```
 
-### セット
+### コレクション：セット
 
 重複しない順不同なコレクション？  
 
@@ -1100,7 +1100,7 @@ ${#sets.contains(set, element)}
 ${#sets.containsAll(set, elements)}
 ```
 
-### マップ操作
+### コレクション：マップ
 
 org.thymeleaf.expression.Maps  
 https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Maps.html  
@@ -1125,7 +1125,7 @@ ${#maps.containsValue(map, value)}
 ${#maps.containsAllValues(map, value)}
 ```
 
-### 合計・平均値 計算
+### コレクション：合計・平均値 計算
 
 配列やコレクションに対して、合計・平均の計算などを行う  
 
