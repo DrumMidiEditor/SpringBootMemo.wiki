@@ -1034,14 +1034,13 @@ ${#arrays.isEmpty(array)}
  */
 ${#arrays.contains(array, element)}
 ${#arrays.containsAll(array, elements)}
-リスト
-#lists：リストに対するユーティリティーメソッド群
-/*
- * ======================================================================
- * See javadoc API for class org.thymeleaf.expression.Lists
- * ======================================================================
- */
 
+### リスト
+
+org.thymeleaf.expression.Lists  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.RELEASE/index.html?org/thymeleaf/expression/Lists.html  
+
+```HTML
 /*
  * リストに変換
  */
@@ -1069,6 +1068,7 @@ ${#lists.containsAll(list, elements)}
  */
 ${#lists.sort(list)}
 ${#lists.sort(list, comparator)}
+```
 
 ### セット
 
