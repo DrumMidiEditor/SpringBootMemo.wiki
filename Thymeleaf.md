@@ -69,6 +69,16 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 -->
 <td th:text="${{user.lastAccessDate}}">...</td>
 
+<!-- プリプロセッシング
+	プリプロセッシングとは、通常の式よりも先に評価されるということです。
+	それによって、最終的に実行される実際の式を変更することができます。	
+-->
+article.text=@myapp.translator.Translator@translateToSpanish({0})
+		
+変換前：<p th:text="${__#{article.text('textVar')}__}">Some text here...</p>
+中間　：<p th:text="${@myapp.translator.Translator@translateToSpanish('textVar')}">Some text here...</p>
+変換後：<p th:text="AAAAAAAAAAAAAAAAAAAAAAAAAA">Some text here...</p>
+
 ```
 
 ```HTML
@@ -291,14 +301,6 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 	 -->
 	<div th:text="${{user.lastAccessDate}}">...</div>	
 		
-<!-- プリプロセッシング
-	プリプロセッシングとは、通常の式よりも先に評価されるということです。
-	それによって、最終的に実行される実際の式を変更することができます。	
--->
-article.text=@myapp.translator.Translator@translateToSpanish({0})
-		
-<p th:text="${__#{article.text('textVar')}__}">Some text here...</p>
-
 ```
 
 
