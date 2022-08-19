@@ -175,16 +175,9 @@ context.setVariable(
 
 > レスポンスが要求されるシステムであれば実装検討かな
 
+## 条件
 
 ```HTML
-<!-- ローカル変数の定義
-	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
-	${} 式の中で参照できるようになる	
--->
-<div th:with="message = 'Hello World!!'">
-    message = [[${message}]]
-</div>
-
 <!-- 条件による表示・非表示の切り替え
 	偽と評価される値
 		boolean の false
@@ -195,6 +188,23 @@ context.setVariable(
 <h1 th:if="${flag}">flag is true</h1>
 <h1 th:if="${!flag}">flag is false</h1>
 
+<!-- switch : 一つのth:case属性がtrueと評価されるとそれ以降の処理は実行されない -->
+<div th:switch="${user.role}">
+  <p th:case="'admin'">User is an administrator</p>
+  <p th:case="#{roles.manager}">User is a manager</p>
+  <p th:case="*">User is some other thing</p>
+</div>
+```
+
+
+```HTML
+<!-- ローカル変数の定義
+	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
+	${} 式の中で参照できるようになる	
+-->
+<div th:with="message = 'Hello World!!'">
+    message = [[${message}]]
+</div>
 	
 <!-- <th:block> タグは、レンダリング後からは完全に消去される
 	Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
