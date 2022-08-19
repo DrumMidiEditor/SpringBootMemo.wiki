@@ -92,10 +92,9 @@ public MessageSource messageSource()
 
 
 
-## メモ  
+### スタンダード式構文  
 
 ```HTML
-
 <!-- th:text を使わずに値を出力する場合 -->
 <span>[[${value}]]</span>
 
@@ -121,12 +120,12 @@ public MessageSource messageSource()
 <span th:text="true and false or true and not true or !false"></span>
 
 <!-- 比較 -->
-<span th:text="1 <  10"></span>
-<span th:text="1 >  10"></span>
-<span th:text="1 <= 10"></span>
-<span th:text="1 >= 10"></span>
-<span th:text="1 == 10"></span>
-<span th:text="1 != 10"></span>
+<span th:text="1 <  10">lt</span>
+<span th:text="1 >  10">gt</span>
+<span th:text="1 <= 10">le</span>
+<span th:text="1 >= 10">ge</span>
+<span th:text="1 == 10">eq</span>
+<span th:text="1 != 10">ne</span>
   
 <!-- 条件演算子 
 	【条件】 ? 【値】　　　　　　　　⇒【条件】 が true の場合に【値】が評価される。false の場合は空になる
@@ -140,6 +139,13 @@ public MessageSource messageSource()
 5: <span th:text="false ?: 'e'"></span><br>
 6: <span th:text="null　?: 'f'"></span><br>
 
+
+<!-- 処理なし -->
+<span th:text="null ? _ : '処理'"></span>
+```
+
+
+```HTML
 <!-- 相対パス -->
 @{foo/bar} = [[@{foo/bar}]]
 
@@ -402,16 +408,7 @@ param['parameterName'] など
 			The name of the first person is <span th:text="${firstPer.name}">Julius Caesar</span>.
 		</p>
 	</div>
-    
-    <!-- 比較・等価演算子
-    	gt（>）
-    	lt（<）
-    	ge（>=）
-    	le（<=）
-    	not（!）
-    	eq（==）
-    	neq/ne（!=）
-    -->
+   
     
     <!-- if else -->
 	<div th:class="${row.even}? 'even' : 'odd'"></div>
