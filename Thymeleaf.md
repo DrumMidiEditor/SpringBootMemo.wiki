@@ -78,7 +78,11 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 変換前：<p th:text="${__#{article.text('textVar')}__}">Some text here...</p>
 中間　：<p th:text="${@myapp.translator.Translator@translateToSpanish('textVar')}">Some text here...</p>
 変換後：<p th:text="AAAAAAAAAAAAAAAAAAAAAAAAAA">Some text here...</p>
+```
 
+## 属性設定  
+
+```HTML
 <!-- 属性設定 -->
 <img src="../../images/gtvglogo.png"
      th:attr="src=@{/images/gtvglogo.png},title=#{logo},alt=#{logo}" />
@@ -90,8 +94,15 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 <input type="button" value="Do it!" class="btn" th:attrappend="class=${' ' + cssStyle}" />
 <input type="button" value="Do it!" class="btn" th:attrprepend="class=${cssStyle + ' '}" />
 
+<!-- 固定値の真偽値属性: trueの場合、checked が付与される。readonly/requiredなど -->
+<input type="checkbox" name="active" th:checked="${user.active}" />
 
+<!-- 任意の属性定義 -->
+変換前：<span th:whatever="${user.name}">...</span>
+変換後：<span whatever="John Apricot">...</span>
 ```
+
+## 繰り返し処理
 
 ```HTML
 
