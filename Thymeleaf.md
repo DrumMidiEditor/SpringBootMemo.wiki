@@ -72,24 +72,22 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
     <p>Nationality: <span th:text="*{nationality}">Saturn</span>.</p>
 </div>
 
+<!-- パス指定 -->
+<div>
+    <!-- 'http://localhost:8080/gtvg/order/details?orderId=3' -->
+    <a href="details.html" th:href="@{http://localhost:8080/gtvg/order/details(orderId=${o.id})}">view</a>
+
+    <!-- '/gtvg/order/details?orderId=3' -->
+    <a href="details.html" th:href="@{/order/details(orderId=${o.id})}">view</a>
+
+    <!-- '/gtvg/order/3/details' -->
+    <a href="details.html" th:href="@{/order/{orderId}/details(orderId=${o.id})}">view</a>
+</div>
+
 ```
 
 
 ```HTML
-<!-- 相対パス -->
-@{foo/bar} = [[@{foo/bar}]]
-
-<!-- コンテキストパスからの相対パス -->
-@{/foo/bar} = [[@{/foo/bar}]]
-
-<!-- サーバーのルートからの相対パス -->
-@{~/foo/bar} = [[@{~/foo/bar}]]
-
-<!-- 絶対パス -->
-@{http://localhost:8080/foo/bar} = [[@{http://localhost:8080/foo/bar}]]
-
-<!-- プロトコル相対パス -->
-@{//localhost:8080/foo/bar} = [[@{//localhost:8080/foo/bar}]]
 
 
 
