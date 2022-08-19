@@ -14,85 +14,7 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 上記属性を指定せずに、 th: の呼び出しを data-th- で呼び出す方法もあるが  
 基本的には使わない。 
 
-## メッセージバンドル  
-
-#{} で呼び出す  
-```HTML
-<p th:text="#{home.welcome}">Welcome to our grocery store!</p>
-```
-
-org.thymeleaf.expression.Messages  
-https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.BETA03/org/thymeleaf/expression/Messages.html  
-
-#message で呼び出す  
-```HTML
-/*
- * 外部化メッセージを取得します。単一のキー、単一のキーと引数、キーの配列/リスト/セット
- * （この場合は外部化メッセージの配列/リスト/セットを返します）を渡すことができます。
- * メッセージが見つからない場合は、デフォルトメッセージ（'??msgKey??'など）を返します。
- */
-${#messages.msg('msgKey')}
-${#messages.msg('msgKey', param1)}
-${#messages.msg('msgKey', param1, param2)}
-${#messages.msg('msgKey', param1, param2, param3)}
-${#messages.msgWithParams('msgKey', new Object[] {param1, param2, param3, param4})}
-${#messages.arrayMsg(messageKeyArray)}
-${#messages.listMsg(messageKeyList)}
-${#messages.setMsg(messageKeySet)}
-
-/*
- * 外部化メッセージまたはnullを取得します。指定されたキーに対するメッセージが
- * 見つからない場合はデフォルトメッセージの代わりにnullを返します。
- */
-${#messages.msgOrNull('msgKey')}
-${#messages.msgOrNull('msgKey', param1)}
-${#messages.msgOrNull('msgKey', param1, param2)}
-${#messages.msgOrNull('msgKey', param1, param2, param3)}
-${#messages.msgOrNullWithParams('msgKey', new Object[] {param1, param2, param3, param4})}
-${#messages.arrayMsgOrNull(messageKeyArray)}
-${#messages.listMsgOrNull(messageKeyList)}
-${#messages.setMsgOrNull(messageKeySet)}
-```
-
-
-
-Thymeleafでは org.thymeleaf.messageresolver.IMessageResolver を実装することで  
-外部化テキストの置き場所を自由に設定できます。  
-デフォルトでは、StandardMessageResolverクラスが使用される。  
-⇒わざわざ作る必要性はない？  
-
-通常は.propertiesファイルを使用する実装になっていますが  
-必要に応じて独自の実装を作成することも可能（メッセージをデータベースから取得することも可能）  
-⇒ここはテキストで管理の方が好きかな  
-
-StandardMessageResolver は /WEB-INF/templates/home.html というテンプレートに対して  
-テンプレートと同じフォルダー内で同じ名前のプロパティーファイルの中からメッセージを探す  
-
-/WEB-INF/templates/home_en.properties 英語用  
-/WEB-INF/templates/home_ja.properties 日本語用  
-/WEB-INF/templates/home.properties デフォルト用（ロケールが一致しない場合）
-
-home.properties  
-```properties
-home.welcome=ようこそ
-home.hello=こんにちわ
-```
-
-だが、ページごとにバンドル作る事はないので、共通のバンドルをコンテナに登録しておく  
-```Java
-@Bean
-public MessageSource messageSource() 
-{
-    var messageSource = new ResourceBundleMessageSource();
-    messageSource.setBasename("messages/home"); // resourcesフォルダ基準で、サブフォルダ/ファイル名の頭の共通部分を指定
-    messageSource.setDefaultEncoding("UTF-8");
-    return messageSource;
-}
-```
-
-
-
-### スタンダード式構文  
+## スタンダード式構文  
 
 ```HTML
 <!-- th:text を使わずに値を出力する場合 -->
@@ -592,6 +514,82 @@ ${#execInfo.templateModes}
  * テンプレートのメタデータ全てを保持するList<TemplateData>になります。
  */
 ${#execInfo.templateStack}
+```
+
+### メッセージバンドル  
+
+#{} で呼び出す  
+```HTML
+<p th:text="#{home.welcome}">Welcome to our grocery store!</p>
+```
+
+org.thymeleaf.expression.Messages  
+https://www.thymeleaf.org/apidocs/thymeleaf/3.0.0.BETA03/org/thymeleaf/expression/Messages.html  
+
+#message で呼び出す  
+```HTML
+/*
+ * 外部化メッセージを取得します。単一のキー、単一のキーと引数、キーの配列/リスト/セット
+ * （この場合は外部化メッセージの配列/リスト/セットを返します）を渡すことができます。
+ * メッセージが見つからない場合は、デフォルトメッセージ（'??msgKey??'など）を返します。
+ */
+${#messages.msg('msgKey')}
+${#messages.msg('msgKey', param1)}
+${#messages.msg('msgKey', param1, param2)}
+${#messages.msg('msgKey', param1, param2, param3)}
+${#messages.msgWithParams('msgKey', new Object[] {param1, param2, param3, param4})}
+${#messages.arrayMsg(messageKeyArray)}
+${#messages.listMsg(messageKeyList)}
+${#messages.setMsg(messageKeySet)}
+
+/*
+ * 外部化メッセージまたはnullを取得します。指定されたキーに対するメッセージが
+ * 見つからない場合はデフォルトメッセージの代わりにnullを返します。
+ */
+${#messages.msgOrNull('msgKey')}
+${#messages.msgOrNull('msgKey', param1)}
+${#messages.msgOrNull('msgKey', param1, param2)}
+${#messages.msgOrNull('msgKey', param1, param2, param3)}
+${#messages.msgOrNullWithParams('msgKey', new Object[] {param1, param2, param3, param4})}
+${#messages.arrayMsgOrNull(messageKeyArray)}
+${#messages.listMsgOrNull(messageKeyList)}
+${#messages.setMsgOrNull(messageKeySet)}
+```
+
+
+
+Thymeleafでは org.thymeleaf.messageresolver.IMessageResolver を実装することで  
+外部化テキストの置き場所を自由に設定できます。  
+デフォルトでは、StandardMessageResolverクラスが使用される。  
+⇒わざわざ作る必要性はない？  
+
+通常は.propertiesファイルを使用する実装になっていますが  
+必要に応じて独自の実装を作成することも可能（メッセージをデータベースから取得することも可能）  
+⇒ここはテキストで管理の方が好きかな  
+
+StandardMessageResolver は /WEB-INF/templates/home.html というテンプレートに対して  
+テンプレートと同じフォルダー内で同じ名前のプロパティーファイルの中からメッセージを探す  
+
+/WEB-INF/templates/home_en.properties 英語用  
+/WEB-INF/templates/home_ja.properties 日本語用  
+/WEB-INF/templates/home.properties デフォルト用（ロケールが一致しない場合）
+
+home.properties  
+```properties
+home.welcome=ようこそ
+home.hello=こんにちわ
+```
+
+だが、ページごとにバンドル作る事はないので、共通のバンドルをコンテナに登録しておく  
+```Java
+@Bean
+public MessageSource messageSource() 
+{
+    var messageSource = new ResourceBundleMessageSource();
+    messageSource.setBasename("messages/home"); // resourcesフォルダ基準で、サブフォルダ/ファイル名の頭の共通部分を指定
+    messageSource.setDefaultEncoding("UTF-8");
+    return messageSource;
+}
 ```
 
 ### URI/URL
