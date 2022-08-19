@@ -1017,6 +1017,14 @@ ${#strings.concatReplaceNulls(nullValue, values...)}
 ${#strings.randomAlphanumeric(count)}
 ```
 
+### テキスト（非エスケープ）
+
+HTMLタグを適用したい場合  
+```HTML
+返還前：<p th:utext="#{home.welcome}">Welcome to our grocery store!</p>
+変換後：<p>Welcome to our <b>fantastic</b> grocery store!</p>
+```
+
 ### オブジェクト
 
 org.thymeleaf.expression.Objects  
