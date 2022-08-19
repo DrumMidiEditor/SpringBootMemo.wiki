@@ -105,31 +105,12 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 ## 繰り返し処理
 
 ```HTML
-
-<!-- ローカル変数の定義
-	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
-	${} 式の中で参照できるようになる	
--->
-<div th:with="message = 'Hello World!!'">
-    message = [[${message}]]
-</div>
-
-<!-- 条件による表示・非表示の切り替え
-	偽と評価される値
-		boolean の false
-		数値の 0
-		null
-		文字列の "false", "off", "no"	
- -->
-<h1 th:if="${flag}">flag is true</h1>
-<h1 th:if="${!flag}">flag is false</h1>
-
-<!-- 繰り返し処理 -->
+<!-- List 繰り返し -->
 <ul>
     <li th:each="item : ${list}">[[${item}]]</li>
 </ul> 
 
-<!-- Map の繰り返し -->
+<!-- Map 繰り返し -->
 <ul>
     <li th:each="item : ${map}">
         key=[[${item.key}]], value=[[${item.value}]]
@@ -144,6 +125,7 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 <!-- 繰り返しのステータスの参照
     th:each="【各要素】, 【ステータス変数】 : 【繰り返す対象】"
 
+    ステータス
 	index	現在のループインデックス（0 はじまり）
 	count	現在のループカウント（1 はじまり）
 	size	繰り返し対象オブジェクトのサイズ
@@ -165,6 +147,29 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
             last 	= [[${status.last}]]
     </li>
 </ul>	
+```
+
+
+
+```HTML
+<!-- ローカル変数の定義
+	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
+	${} 式の中で参照できるようになる	
+-->
+<div th:with="message = 'Hello World!!'">
+    message = [[${message}]]
+</div>
+
+<!-- 条件による表示・非表示の切り替え
+	偽と評価される値
+		boolean の false
+		数値の 0
+		null
+		文字列の "false", "off", "no"	
+ -->
+<h1 th:if="${flag}">flag is true</h1>
+<h1 th:if="${!flag}">flag is false</h1>
+
 	
 <!-- <th:block> タグは、レンダリング後からは完全に消去される
 	Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
