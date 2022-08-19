@@ -196,6 +196,72 @@ context.setVariable(
 </div>
 ```
 
+## テンプレート
+
+テンプレート作成
+```HTML
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <div th:fragment="copy">
+      &copy; 2011 The Good Thymes Virtual Grocery
+    </div>
+
+    <div id="copy-section">
+      &copy; 2011 The Good Thymes Virtual Grocery
+    </div>
+  </body>
+</html>
+```
+
+テンプレート取込
+```HTML
+<!-- fragmentで追加：footer.htmlのcopyフラグメントを挿入 -->
+<div th:insert="~{footer :: copy}"></div>
+
+<!-- id参照で追加：footer.htmlのcopy-sectionフラグメントを挿入 -->
+<div th:insert="~{footer :: #copy-section}"></div>
+```
+
+フラグメント仕様構文  
+- "~{templatename::selector}"
+　templatenameという名前のテンプレートからマークアップセレクターで指定されたフラグメントをインクルード  
+
+- "~{templatename}"
+　templatenameという名前のテンプレート全体をインクルードします。  
+　th:insert/th:replaceタグで使用するテンプレート名は、現在テンプレートエンジンによって使用されている  
+　テンプレートリゾルバーで解決可能でなければならないことに注意してください。  
+
+- ~{::selector}"または"~{this::selector}"
+　同じテンプレート内でselectorに一致するフラグメントを挿入します。
+　もし、フラグメント式が定義されているのと同じテンプレート内に見つからなかった場合は  
+　selectorが見つかるまでテンプレート（挿入）呼び出しのスタックを元のテンプレート（root）までさかのぼって探します。  
+
+th:insert：指定されたフラグメントを単純にホストタグのボディとして挿入  
+th:replace：指定されたフラグメントでホストタグを実際に置換  
+th:includeは非推奨  
+
+```HTML
+<body>
+  <div th:insert="footer :: copy"></div>
+  <div th:replace="footer :: copy"></div>
+  <div th:include="footer :: copy"></div>
+</body>
+
+<body>
+  <div>
+    <footer>
+      &copy; 2011 The Good Thymes Virtual Grocery
+    </footer>
+  </div>
+  <footer>
+    &copy; 2011 The Good Thymes Virtual Grocery
+  </footer>
+  <div>
+    &copy; 2011 The Good Thymes Virtual Grocery
+  </div>
+</body>
+```
 
 ```HTML
 <!-- ローカル変数の定義
