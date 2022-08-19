@@ -149,6 +149,31 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 </ul>	
 ```
 
+## 遅延データ取得
+
+Thymeleafには遅延ロードコンテキスト変数というメカニズムがあります。  
+ILazyContextVariableを実装したコンテキスト変数（ほとんどがデフォルト実装のLazyContextVariableを継承）  
+は実行する瞬間に取得されます。  
+
+```Java
+context.setVariable(
+     "users",
+     new LazyContextVariable<List<User>>() {
+         @Override
+         protected List<User> loadValue() {
+             return databaseRepository.findAllUsers();
+         }
+     });
+```
+
+```HTML
+<!-- conditionがfalseの場合、データの読み込みは行われない -->
+<ul th:if="${condition}">
+  <li th:each="u : ${users}" th:text="${u.name}">user name</li>
+</ul>
+```
+
+> レスポンスが要求されるシステムであれば実装検討かな
 
 
 ```HTML
