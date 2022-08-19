@@ -319,6 +319,13 @@ th:include：非推奨
 </head>
 ```
 
+```HTML
+<!-- 空引数 -->
+<head th:replace="base :: common_header(~{::title},~{})">
+
+<!-- 処理なしトークン引数 -->
+<head th:replace="base :: common_header(_,~{::link})">
+```
 
 ```HTML
 <!-- ローカル変数の定義
@@ -337,50 +344,6 @@ th:include：非推奨
     <h2>[[${item}]]</h2>
 </th:block>	
 	
-	<!-- 他のテンプレートを埋め込む
-			他のテンプレートを埋め込むには th:insert を使用する
-			v2.x の頃は th:include があったが、 v3.x では非推奨となっている
-			
-			値には、埋め込むテンプレートを指定する
-			
-			ここで指定する値は、コントローラクラスの戻り値から
-			テンプレートファイルを解決するときと同じロジックが適用されるので、それに合わせる
-			th:insert の値では式を利用することもできる（th:insert="fragment/${name}"）	
-	-->	
-    <div id="foo" th:insert="fragment/embedded"></div>
-	
-	embedded.html
-	    <h2>embedded</h2>
-	
-	<!-- 埋め込むフラグメントを指定する 
-			th:insert で、 【テンプレート名】 :: 【埋め込むフラグメント名】 と指定することで、
-			指定したテンプレートの指定したフラグメントだけを埋め込むことができる	
-	-->
-	<div id="foo" th:insert="fragment/embedded :: fuga"></div>
-	
-	embedded.html
-	    <span th:fragment="hoge">hoge</span>
-	    <span th:fragment="fuga">fuga</span>	
-	
-	<!-- th:replace で完全に置き換える 
-			th:insert  の場合、埋め込み元（fragment.html）側のタグの中に、
-			                   埋め込み対象（embedded.html）のタグの中身
-			                   （th:fragment を付与したタグの子要素）が埋め込まれる
-			th:replace の場合、埋め込み元（fragment.html）側のタグが、
-			                   埋め込み対象（embedded.html）のタグそのもの
-			                   （th:fragment を付与したタグそのもの）で置き換えられる	
-	-->
-    <div id="foo" th:insert ="fragment/embedded :: hoge"></div>
-    <div id="bar" th:replace="fragment/embedded :: hoge"></div>	
-	
-	<!-- フラグメントにパラメータを渡す -->
-	<div th:insert="fragment/embedded :: hoge('HOGE', 'FUGA')"></div>
-	
-	embedded.html
-	    <span th:fragment="hoge(p1, p2)">
-	        p1 = [[${p1}]], p2 = [[${p2}]]
-	    </span>
-
 	<!-- Thymeleaf Layout Dialect 
 			フラグメントは個々のページに共通部品を埋め込む形だった。
 			今度は逆に、共通レイアウト（ヘッダーやフッター）に対して自ページを埋め込む。
@@ -446,15 +409,6 @@ th:include：非推奨
     <!--/*/
         <h1 th:text="'prototype comment'"></h1>
     /*/-->
-	
-
-    <!-- ループ -->
-    <dl th:each="hoge : ${hogeList}">
-      <dt>id</dt>
-      <dd th:text="${hoge.id}"></dd>
-      <dt>value</dt>
-      <dd th:text="${hoge.value}"></dd>
-    </dl>    
     
     <!-- ローカル変数定義 -->    
     <div th:with="firstPer=${persons[0]},secondPer=${persons[1]}">
