@@ -79,6 +79,18 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 中間　：<p th:text="${@myapp.translator.Translator@translateToSpanish('textVar')}">Some text here...</p>
 変換後：<p th:text="AAAAAAAAAAAAAAAAAAAAAAAAAA">Some text here...</p>
 
+<!-- 属性設定 -->
+<img src="../../images/gtvglogo.png"
+     th:attr="src=@{/images/gtvglogo.png},title=#{logo},alt=#{logo}" />
+または
+<img src="../../images/gtvglogo.png"
+     th:src="@{/images/gtvglogo.png}" th:title="#{logo}" th:alt="#{logo}" />
+
+<!-- 属性の値の前後に値を追加 -->
+<input type="button" value="Do it!" class="btn" th:attrappend="class=${' ' + cssStyle}" />
+<input type="button" value="Do it!" class="btn" th:attrprepend="class=${cssStyle + ' '}" />
+
+
 ```
 
 ```HTML
