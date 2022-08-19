@@ -73,55 +73,6 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 </div>
 ```
 
-### URL指定
-
-```HTML
-<!-- クエリパラメータを設定する
-	パスにクエリパラメータを設定するには、パスの末尾に丸括弧（() ）で括ったキーバリューの組み合わせを記述する
-	複数指定する場合は、カンマ区切りで列挙する
-	URL エンコーディングは自動的に行われる	
--->
-[[@{/foo/bar(hoge='HOGE', paramValue=${paramValue})}]] = /thymeleaf/foo/bar?hoge=HOGE&paramValue=PARAM%20VALUE
-
-<!-- パスに変数を埋め込む -->
-[[@{/foo/{pathValue}/bar(pathValue=123)}]]
-
-<!-- パス指定 
-・クッキーが利用できない場合、またはまだ利用できるかどうか分からない場合は";jsessionid=..."を
-  相対URLの最後につけてセッションをキープできるようにすることがあります。
-  これはURLリライティングと呼ばれていますが、Thymeleafでは全てのURLに対して
-  サーブレットAPIのresponse.encodeURL(...)のメカニズムを使用して独自リライトフィルターをプラグインできます。
-
-・th:href属性を使用する場合は（任意ですが）静的なhref属性をテンプレートに同時に指定することができます。
-  そうすることでプロトタイプ用途などで直接テンプレートをブラウザで開いた場合でもリンクを有効にすることができます
--->
-<div>
-    <!-- 'http://localhost:8080/gtvg/order/details?orderId=3' -->
-    <a href="details.html" th:href="@{http://localhost:8080/gtvg/order/details(orderId=${o.id})}">view</a>
-
-    <!-- '/gtvg/order/details?orderId=3' -->
-    <a href="details.html" th:href="@{/order/details(orderId=${o.id})}">view</a>
-
-    <!-- '/gtvg/order/3/details' -->
-    <a href="details.html" th:href="@{/order/{orderId}/details(orderId=${o.id})}">view</a>
-</div>
-
-<!-- コンテキストパス：'http://localhost:8080/Service' -->
-<ol>
-  <li><a href="product/list.html" th:href="@{/product/list}">Product List</a></li>
-  <li><a href="order/list.html" th:href="@{/order/list}">Order List</a></li>
-  <li><a href="subscribe.html" th:href="@{/subscribe}">Subscribe to our Newsletter</a></li>
-  <li><a href="userprofile.html" th:href="@{/userprofile}">See User Profile</a></li>
-</ol>
-
-<!-- サーバールート相対URL 'http://localhost:8080' -->
-<a th:href="@{~/path/to/something}">view</a>
-
-<!-- プロトコル相対URL -->
-<a th:href="//外部URL">
-
-```
-
 ```HTML
 
 <!-- 暗黙的に参照できるオブジェクト -->
@@ -649,6 +600,55 @@ ${#uris.escapeQueryParam(uri)}
 ${#uris.escapeQueryParam(uri, encoding)}
 ${#uris.unescapeQueryParam(uri)}
 ${#uris.unescapeQueryParam(uri, encoding)}
+```
+
+### URL指定
+
+```HTML
+<!-- クエリパラメータを設定する
+	パスにクエリパラメータを設定するには、パスの末尾に丸括弧（() ）で括ったキーバリューの組み合わせを記述する
+	複数指定する場合は、カンマ区切りで列挙する
+	URL エンコーディングは自動的に行われる	
+-->
+[[@{/foo/bar(hoge='HOGE', paramValue=${paramValue})}]] = /thymeleaf/foo/bar?hoge=HOGE&paramValue=PARAM%20VALUE
+
+<!-- パスに変数を埋め込む -->
+[[@{/foo/{pathValue}/bar(pathValue=123)}]]
+
+<!-- パス指定 
+・クッキーが利用できない場合、またはまだ利用できるかどうか分からない場合は";jsessionid=..."を
+  相対URLの最後につけてセッションをキープできるようにすることがあります。
+  これはURLリライティングと呼ばれていますが、Thymeleafでは全てのURLに対して
+  サーブレットAPIのresponse.encodeURL(...)のメカニズムを使用して独自リライトフィルターをプラグインできます。
+
+・th:href属性を使用する場合は（任意ですが）静的なhref属性をテンプレートに同時に指定することができます。
+  そうすることでプロトタイプ用途などで直接テンプレートをブラウザで開いた場合でもリンクを有効にすることができます
+-->
+<div>
+    <!-- 'http://localhost:8080/gtvg/order/details?orderId=3' -->
+    <a href="details.html" th:href="@{http://localhost:8080/gtvg/order/details(orderId=${o.id})}">view</a>
+
+    <!-- '/gtvg/order/details?orderId=3' -->
+    <a href="details.html" th:href="@{/order/details(orderId=${o.id})}">view</a>
+
+    <!-- '/gtvg/order/3/details' -->
+    <a href="details.html" th:href="@{/order/{orderId}/details(orderId=${o.id})}">view</a>
+</div>
+
+<!-- コンテキストパス：'http://localhost:8080/Service' -->
+<ol>
+  <li><a href="product/list.html" th:href="@{/product/list}">Product List</a></li>
+  <li><a href="order/list.html" th:href="@{/order/list}">Order List</a></li>
+  <li><a href="subscribe.html" th:href="@{/subscribe}">Subscribe to our Newsletter</a></li>
+  <li><a href="userprofile.html" th:href="@{/userprofile}">See User Profile</a></li>
+</ol>
+
+<!-- サーバールート相対URL 'http://localhost:8080' -->
+<a th:href="@{~/path/to/something}">view</a>
+
+<!-- プロトコル相対URL -->
+<a th:href="//外部URL">
+
 ```
 
 ### 型変換  
