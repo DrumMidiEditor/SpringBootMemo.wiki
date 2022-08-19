@@ -210,6 +210,10 @@ context.setVariable(
     <div id="copy-section">
       &copy; 2011 The Good Thymes Virtual Grocery
     </div>
+
+    <div th:fragment="frag (onevar,twovar)">
+      <p th:text="${onevar} + ' - ' + ${twovar}">...</p>
+    </div>
   </body>
 </html>
 ```
@@ -221,6 +225,10 @@ context.setVariable(
 
 <!-- id参照で追加：footer.htmlのcopy-sectionフラグメントを挿入 -->
 <div th:insert="~{footer :: #copy-section}"></div>
+
+<!-- 引数付きfragment -->
+<div th:replace="footer ::frag (${value1},${value2})">...</div>
+<div th:replace="footer ::frag (onevar=${value1},twovar=${value2})">...</div>
 ```
 
 フラグメント仕様構文  
@@ -239,7 +247,7 @@ context.setVariable(
 
 th:insert：指定されたフラグメントを単純にホストタグのボディとして挿入  
 th:replace：指定されたフラグメントでホストタグを実際に置換  
-th:includeは非推奨  
+th:include：非推奨  
 
 ```HTML
 <body>
@@ -262,6 +270,55 @@ th:includeは非推奨
   </div>
 </body>
 ```
+
+### 共通ヘッダ  
+
+テンプレート
+```HTML
+<head th:fragment="common_header(title,links)">
+
+  <title th:replace="${title}">The awesome application</title>
+
+  <!-- Common styles and scripts -->
+  <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/awesomeapp.css}">
+  <link rel="shortcut icon" th:href="@{/images/favicon.ico}">
+  <script type="text/javascript" th:src="@{/sh/scripts/codebase.js}"></script>
+
+  <!--/* Per-page placeholder for additional links */-->
+  <th:block th:replace="${links}" />
+
+</head>
+```
+
+呼び出し元：変換前  
+```HTML
+<head th:replace="base :: common_header(~{::title},~{::link})">
+
+  <title>Awesome - Main</title>
+
+  <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/themes/smoothness/jquery-ui.css}">
+
+</head>
+```
+
+呼び出し元：変換後  
+```HTML
+<head>
+
+  <title>Awesome - Main</title>
+
+  <!-- Common styles and scripts -->
+  <link rel="stylesheet" type="text/css" media="all" href="/awe/css/awesomeapp.css">
+  <link rel="shortcut icon" href="/awe/images/favicon.ico">
+  <script type="text/javascript" src="/awe/sh/scripts/codebase.js"></script>
+
+  <link rel="stylesheet" href="/awe/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/awe/themes/smoothness/jquery-ui.css">
+
+</head>
+```
+
 
 ```HTML
 <!-- ローカル変数の定義
