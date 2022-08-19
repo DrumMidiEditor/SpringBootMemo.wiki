@@ -17,8 +17,10 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 ## スタンダード式構文  
 
 ```HTML
-<!-- th:text を使わずに値を出力する場合 -->
+<!-- インライン処理：th:text を使わずに値を出力する場合 -->
 <span>[[${value}]]</span>
+<!-- インライン処理：[[...]]をそのまま表示したい場合 -->
+<p th:inline="none">A double array looks like this: [[1, 2, 3], [4, 5]]!</p>
 
 <!-- 文字列 -->
 <span th:text="'some text'"></span>
@@ -364,12 +366,25 @@ th:include：非推奨
 </div>
 ```
 
-
-
-
-
+### コメントとブロック
 
 ```HTML
+<!-- このコメントは出力されます -->
+
+<!-- /* このコメントは出力されません */ -->
+
+<!--/*-->
+  <div>
+     静的に開いたときだけ表示されます！
+  </div>
+<!--*/-->
+
+<!--/*/
+  <div>
+     動的に開いたときだけ表示されます！
+  </div>
+/*/-->
+
 <!-- <th:block> タグは、レンダリング後からは完全に消去される
 	Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
 	<div> タグを増やすといったことが不要になる
@@ -377,107 +392,7 @@ th:include：非推奨
 <th:block th:each="item : ${list}">
     <h2>[[${item}]]</h2>
 </th:block>	
-	
-	<!-- Thymeleaf Layout Dialect 
-			フラグメントは個々のページに共通部品を埋め込む形だった。
-			今度は逆に、共通レイアウト（ヘッダーやフッター）に対して自ページを埋め込む。
-			
-			この処理自体は標準機能だけでは実現できず、 
-			thymeleaf-layout-dialect という拡張機能を入れる必要がある。	
-	
-			build.gradle
-				ext['thymeleaf.version'] = '3.0.7.RELEASE'
-				ext['thymeleaf-layout-dialect.version'] = '2.2.2'	
-	-->
-	layout.html
-        <h1>Common Layout</h1>
-        <section layout:fragment="content">
-        </section>
-
-	content.html
-		<!-- 
-			layout:decorate でレイアウトを定義したテンプレートを指定する
-			値には v3.x で追加されたフラグメント式（fragment expression）を利用する
-			フラグメント式は ~{} という形式で記述し、テンプレートの位置を指定する
-			フラグメント式の書式は、 th:insert で指定したものとだいたい一緒
-		
-			<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-			      layout:decorate="~{layout/layout}">
-			    <body>
-			        <section layout:fragment="content">
-			            Content
-			        </section>
-			    </body>
-			</html>
-		-->
-
-	<!-- title の構築 -->
-	layout.html
-		<title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Layout</title>
-
-	content.html
-        <title>Content</title>
-        
-    Layout - Content となる。
-
-
-	<!-- 通常のコメント 
-		これは、普通の HTML コメントになる
-		レンダリング後もそのまま出力され、 HTML 上もただのコメントとして扱われる	
-	-->
-	<!-- standard html comment -->
-
-	<!-- パーサーレベルのコメント 
-		このコメントは、レンダリング時に完全に除去され、 HTML 上には存在しなくなる
-	-->
-    <!--/* -->
-        <h1 th:text="'parser level comment'"></h1>
-    <!-- */-->
-
-	<!-- プロトタイプのみのコメント 
-			ブラウザで直接開いた場合は単純な HTML のコメントとして扱われるが、 
-			Thymeleaf のレンダリングは対象になる
-			プロトタイプとしてはコメントとして扱うが、
-			実際にサーバー上で動かすときは Thymeleaf に処理させたい、といったときに使う	
-	-->
-    <!--/*/
-        <h1 th:text="'prototype comment'"></h1>
-    /*/-->
-    
-    <!-- ローカル変数定義 -->    
-    <div th:with="firstPer=${persons[0]},secondPer=${persons[1]}">
-		<p>
-			The name of the first person is <span th:text="${firstPer.name}">Julius Caesar</span>.
-		</p>
-	</div>
-   
-    
-    <!-- if else -->
-	<div th:class="${row.even}? 'even' : 'odd'"></div>
-	
-	<!-- デフォルト式（エルビス演算子）: Nz, NVL と同じような機能 -->
-	<div th:object="${session.user}">
-  		<p>Age: <span th:text="*{age}?: '(no age specified)'">27</span>.</p>
-	</div>
-		
-	<!-- 処理なしトークン。「_」の場合、何も処理しない -->
-	<span th:text="${user.name} ?: _">no user authenticated</span>
-		
-	<!-- 
-		ser.lastAccessDateがjava.util.Calendar型だったとしましょう。
-		もしコンバージョンサービス（IStandardConversionServiceの実装）が登録されていて、
-		Calendar -> Stringに対する有効な変換が含まれている場合は、それが適用されます。
-
-		IStandardConversionServiceのデフォルト実装（StandardConversionServiceクラス）は、
-		単純にどんなオブジェクトに対しても.toString()を実行してStringに変換します。
-		独自コンバージョンサービス実装をどのように登録するかについてのより
-		詳細な情報は設定についてもっとのセクションを参照してください。	
-	 -->
-	<div th:text="${{user.lastAccessDate}}">...</div>	
-		
 ```
-
-
 
 ## 式基本オブジェクト
 | code | 概要 |
