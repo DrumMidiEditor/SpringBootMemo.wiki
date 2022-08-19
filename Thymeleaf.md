@@ -64,42 +64,14 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 
 <!-- 処理なし -->
 <span th:text="null ? _ : '処理'"></span>
+
+<!-- 二重括弧 ${{...}}：toString() の結果を返す。
+-->
+<td th:text="${{user.lastAccessDate}}">...</td>
+
 ```
 
 ```HTML
-
-<!-- 暗黙的に参照できるオブジェクト -->
-
-<!-- #httpServletRequest は HttpServletRequest オブジェクトそのもの -->
-<span th:text="${#httpServletRequest}"></span>
-
-<!-- #httpSession は、 HttpSession オブジェクトそのものを参照する -->
-<span th:text="${#httpSession}"></span>
-
-<!-- param はリクエストパラメータを保持したオブジェクト -->
-<span th:text="${param}"></span>
-
-<!-- session は HttpSession に保存された属性情報 -->
-<span th:text="${session}"></span>
-
-<!-- application は ServletContext に保存された属性情報 -->
-<span th:text="${application}"></span>
-		
-<!-- 
-param, session, application は Map のように参照することができる
-param['parameterName'] など		
-		
-# の有る無しの違い
-	httpServletRequest は # が頭についていて、 session や param はついていない
-	この違いは、そのオブジェクトがコンテキスト上のどこに保存されているかによる
-	# がついていない場合、その値は #vars という暗黙の変数から検索される
--->
-
-<!-- オブジェクトの選択 -->
-<div th:object="${hoge}">
-    <div>name = [[*{name}]]</div>
-    <div>value = [[*{value}]]</div>
-</div>
 
 <!-- ローカル変数の定義
 	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
