@@ -72,7 +72,15 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
     <p>Nationality: <span th:text="*{nationality}">Saturn</span>.</p>
 </div>
 
-<!-- パス指定 -->
+<!-- パス指定 
+・クッキーが利用できない場合、またはまだ利用できるかどうか分からない場合は";jsessionid=..."を
+  相対URLの最後につけてセッションをキープできるようにすることがあります。
+  これはURLリライティングと呼ばれていますが、Thymeleafでは全てのURLに対して
+  サーブレットAPIのresponse.encodeURL(...)のメカニズムを使用して独自リライトフィルターをプラグインできます。
+
+・th:href属性を使用する場合は（任意ですが）静的なhref属性をテンプレートに同時に指定することができます。
+  そうすることでプロトタイプ用途などで直接テンプレートをブラウザで開いた場合でもリンクを有効にすることができます
+-->
 <div>
     <!-- 'http://localhost:8080/gtvg/order/details?orderId=3' -->
     <a href="details.html" th:href="@{http://localhost:8080/gtvg/order/details(orderId=${o.id})}">view</a>
