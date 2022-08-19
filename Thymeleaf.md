@@ -64,13 +64,6 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
 
 <!-- 処理なし -->
 <span th:text="null ? _ : '処理'"></span>
-
-<!-- アイテム メンバ参照（アスタリスク構文） -->
-<div th:object="${session.user}">
-    <p>Name: <span th:text="*{firstName}">Sebastian</span>.</p>
-    <p>Surname: <span th:text="*{lastName}">Pepper</span>.</p>
-    <p>Nationality: <span th:text="*{nationality}">Saturn</span>.</p>
-</div>
 ```
 
 ```HTML
@@ -1083,6 +1076,13 @@ ${#objects.nullSafe(obj,default)}
 ${#objects.arrayNullSafe(objArray,default)}
 ${#objects.listNullSafe(objList,default)}
 ${#objects.setNullSafe(objSet,default)}
+
+<!-- アイテム メンバ参照（アスタリスク構文） -->
+<div th:object="${session.user}">
+    <p>Name: <span th:text="*{firstName}">Sebastian</span>.</p>
+    <p>Surname: <span th:text="*{lastName}">Pepper</span>.</p>
+    <p>Nationality: <span th:text="*{nationality}">Saturn</span>.</p>
+</div>
 ```
 
 ### 真偽値
