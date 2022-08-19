@@ -319,12 +319,23 @@ th:include：非推奨
 </head>
 ```
 
+引数指定方法  
 ```HTML
 <!-- 空引数 -->
 <head th:replace="base :: common_header(~{::title},~{})">
 
 <!-- 処理なしトークン引数 -->
 <head th:replace="base :: common_header(_,~{::link})">
+
+<!-- ユーザーが管理者の場合だけcommon :: adminheadフラグメントを挿入し
+     それ以外の場合は何も挿入しない（空フラグメント）-->
+<div th:insert="${user.isAdmin()} ? ~{common :: adminhead} : ~{}">...</div>
+
+<!-- 特定の条件が満たされた場合だけフラグメントを挿入したいが
+     満たされない場合はマークアップを変更したくない -->
+<div th:insert="${user.isAdmin()} ? ~{common :: adminhead} : _">
+    Welcome [[${user.name}]], click <a th:href="@{/support}">here</a> for help-desk support.
+</div>
 ```
 
 ```HTML
