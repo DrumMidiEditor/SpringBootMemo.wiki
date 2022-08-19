@@ -445,7 +445,16 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 
 
 
-
+## 式基本オブジェクト
+| code | 概要 |
+| --- | --- |
+| #ctx | コンテキストオブジェクト。 |
+| #vars | コンテキスト変数。 |
+| #locale | コンテキストロケール。 |
+| #request | （ウェブコンテキストのみ）HttpServletRequestオブジェクト。 |
+| #response | （ウェブコンテキストのみ）HttpServletResponseオブジェクト。 |
+| #session | （ウェブコンテキストのみ）HttpSessionオブジェクト。 |
+| #servletContext | （ウェブコンテキストのみ）ServletContextオブジェクト。 |
 
 
 ### コンテキストオブジェクト
