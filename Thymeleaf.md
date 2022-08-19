@@ -71,7 +71,11 @@ IDEがth:*属性の名前空間定義がないことに対する忠告を無視�
     <p>Surname: <span th:text="*{lastName}">Pepper</span>.</p>
     <p>Nationality: <span th:text="*{nationality}">Saturn</span>.</p>
 </div>
+```
 
+### URL指定
+
+```HTML
 <!-- クエリパラメータを設定する
 	パスにクエリパラメータを設定するには、パスの末尾に丸括弧（() ）で括ったキーバリューの組み合わせを記述する
 	複数指定する場合は、カンマ区切りで列挙する
