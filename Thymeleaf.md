@@ -102,6 +102,20 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 変換後：<span whatever="John Apricot">...</span>
 ```
 
+### 属性の優先順位
+
+| 順番 | 機能 | 属性
+| --- | --- | --- |
+| 1 | フラグメントのインクルード | th:insert,th:replace |
+| 2 | フラグメントの繰り返し | th:each |
+| 3 | 条件の評価 | th:if,th:unless,th:switch,th:case |
+| 4 | ローカル変数の定義 | th:object,th:with |
+| 5 | 一般的な属性の変更 | th:attr,th:attrprepend,th:attrappend |
+| 6 | 特定の属性の変更 | th:value,th:href,th:src... |
+| 7 | テキスト（タグボディの変更） | th:text,th:utext |
+| 8 | フラグメント仕様 | th:fragment |
+| 9 | フラグメントの削除 | th:remove |
+
 ## 繰り返し処理
 
 ```HTML
@@ -338,6 +352,8 @@ th:include：非推奨
 </div>
 ```
 
+## ローカル変数の定義
+
 ```HTML
 <!-- ローカル変数の定義
 	th:with の中で宣言した変数は、そのタグの子要素の中だけで有効な変数になり、 
@@ -346,7 +362,14 @@ th:include：非推奨
 <div th:with="message = 'Hello World!!'">
     message = [[${message}]]
 </div>
-	
+```
+
+
+
+
+
+
+```HTML
 <!-- <th:block> タグは、レンダリング後からは完全に消去される
 	Thymeleaf の処理（th:if とか）は書けるので、処理は書くためだけに 
 	<div> タグを増やすといったことが不要になる
