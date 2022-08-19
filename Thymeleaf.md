@@ -456,7 +456,6 @@ article.text=@myapp.translator.Translator@translateToSpanish({0})
 | #session | （ウェブコンテキストのみ）HttpSessionオブジェクト。 |
 | #servletContext | （ウェブコンテキストのみ）ServletContextオブジェクト。 |
 
-
 ### コンテキストオブジェクト
 
 環境（スタンドアローンかウェブか）によって  
@@ -532,6 +531,27 @@ ${#session.lastAccessedTime}
 ${#servletContext.getAttribute('foo')}
 ${#servletContext.contextPath}
 ```
+
+## 式ユーティリティーオブジェクト
+
+| code | 概要 |
+| --- | --- |
+| #execInfo | 処理しているテンプレートに関する情報。 |
+| #messages | #{…}構文と同様に変数式内で外部化メッセージを取得するためのメソッド群。 |
+| #uris | URL/URIの一部をエスケープするためのメソッド群 |
+| #conversions | 設定されたコンバージョンサービスを実行するためのメソッド群（存在する場合）。 |
+| #dates | java.util.Dateオブジェクト用のメソッド群：フォーマット、コンポーネントの抽出など。 |
+| #calendars | #datesと似ているがjava.util.Calendarオブジェクト用。 |
+| #numbers | 数値オブジェクトをフォーマットするためのメソッド群。 |
+| #strings | Stringオブジェクト用のメソッド群：contains、startsWith、prepending/appendingなど。 |
+| #objects | オブジェクト一般のメソッド群。 |
+| #bools | 真偽値評価用のメソッド群。 |
+| #arrays | 配列用のメソッド群。 |
+| #lists | リスト用のメソッド群。 |
+| #sets | セット用のメソッド群。 |
+| #maps | マップ用のメソッド群。 |
+| #aggregates | 配列やコレクションに対して集約を作成するためのメソッド群。 |
+| #ids | （例えば、イテレーションの結果として）繰り返される処理の中でid属性を取り扱うためのメソッド群。 |
 
 ### 実行情報  
 
