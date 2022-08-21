@@ -26,6 +26,11 @@ spring.datasource.driver-class-name=oracle.jdbc.driver.OracleDriver
 # セッションタイムアウト。期間の接尾辞が指定されていない場合、秒が使用されます。
 spring.session.timeout=600
 
+# 最大ファイルサイズ（合計ファイルサイズ）
+spring.servlet.multipart.max-file-size=128KB
+
+# 最大リクエストサイズ（multipart/form-data の合計リクエストサイズ）
+spring.servlet.multipart.max-request-size=128KB
 
 # ----------------------------------------------------------------------
 # テンプレートプロパティ
